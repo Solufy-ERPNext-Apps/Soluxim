@@ -1,0 +1,13 @@
+{
+  "GST Account": [
+    {
+      "dt": "GST Account",
+      "fieldname": "export_reverse_charge_account",
+      "fieldtype": "Link",
+      "options": "Account",
+      "insert_after": "cess_non_advol_account",
+      "label": "Export Reverse Charge Account",
+      "module": "Soluxim"
+    }
+  ]
+}

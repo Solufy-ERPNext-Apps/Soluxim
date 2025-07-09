@@ -8,6 +8,7 @@ app_license = "mit"
 # Apps
 # ------------------
 
+after_migrate = "soluxim.migrate.after_migrate"
 # required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
@@ -43,7 +44,8 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {"Sales Invoice" : "soluxim/customization/sales_invoice/sales_invoice.js"}
+
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -137,13 +139,12 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Sales Invoice": {
+		"on_submit": "soluxim.soluxim.customization.sales_invoice.sales_invoice.create_journal_entry",
+		"on_update": "soluxim.soluxim.customization.sales_invoice.sales_invoice.calculate_freight_insurance_fob_value_duty_drawback_roadtep"
+	}
+}
 
 # Scheduled Tasks
 # ---------------
