@@ -71,7 +71,6 @@ def calculate_freight_insurance_fob_value_duty_drawback_roadtep(self,method=None
 	if self.gst_category == "Overseas" and country != "India":
 		calculate_freight_and_insurance(self)
 		calculate_duty_drawback_and_roadtep(self)
-		calculate_grossweight_tareweight_packages(self)
 
 
 def calculate_freight_and_insurance(self,method=None):
@@ -120,19 +119,25 @@ def calculate_freight_and_insurance(self,method=None):
 	self.total_fob_value = total_fob_value
 	self.base_total_fob_value = total_fob_value * self.conversion_rate
 
-
-def calculate_duty_drawback_and_roadtep(self,method=None):
+def calculate_duty_drawback_and_roadtep(self, method=None):
 	self.total_duty_drawback = 0
 	self.total_rodtep = 0
-	#drawback cal
+
 	for item in self.items:
+		# Duty Drawback
 		if item.custom_duty_drawback_rate and item.fob_value:
-			item.custom_duty_drawback_amount_company_currency = flt(item.fob_value)*flt(item.custom_duty_drawback_rate)/100
+			item.custom_duty_drawback_amount_company_currency = (flt(item.fob_value) * flt(item.custom_duty_drawback_rate) / 100)
+		else:
+			item.custom_duty_drawback_amount_company_currency = 0
 		self.total_duty_drawback += flt(item.custom_duty_drawback_amount_company_currency)
-	#roadtep cal
+
+		# Roadtep
 		if item.custom_rodtep_rate and item.fob_value:
-				item.custom_rodtep_amount_company_currency = flt(item.fob_value)*flt(item.custom_rodtep_rate)/100
+			item.custom_rodtep_amount_company_currency = (flt(item.fob_value) * flt(item.custom_rodtep_rate) / 100)
+		else:
+			item.custom_rodtep_amount_company_currency = 0
 		self.total_rodtep += flt(item.custom_rodtep_amount_company_currency)
+
 
 def duty_drawback_journal_entry(self,method=None):
 	if self.total_duty_drawback:
@@ -222,7 +227,7 @@ def calculate_grossweight_tareweight_packages(self,method=None):
 	self.custom_total_packages = 0
 
 	for item in self.items:
-		item.custom_gross_wt = flt(item.qty)*flt(item.custom_tare_weight)
+		item.custom_gross_wt = flt(item.qty)+flt(item.custom_tare_weight)
 		self.custom_total_gross_weight += flt(item.custom_gross_wt)
 		self.custom_total_tare_weight += flt(item.custom_tare_weight)
 		self.custom_total_packages += flt(item.custom_no_of_packages)

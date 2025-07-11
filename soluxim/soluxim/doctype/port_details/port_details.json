@@ -1,6 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "field:port_name",
  "creation": "2025-06-23 15:33:20.112609",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -13,7 +14,8 @@
   {
    "fieldname": "port_name",
    "fieldtype": "Data",
-   "label": "Port Name "
+   "label": "Port Name ",
+   "unique": 1
   },
   {
    "fieldname": "port_code",
@@ -30,10 +32,11 @@
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-06-23 15:35:44.303453",
+ "modified": "2025-07-09 12:07:07.804681",
  "modified_by": "Administrator",
  "module": "Soluxim",
  "name": "Port Details",
+ "naming_rule": "By fieldname",
  "owner": "Administrator",
  "permissions": [
   {
