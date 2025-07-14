@@ -11,53 +11,53 @@ def create_journal_entry_on_invoice_submit(self, method=None):
 		base_tax_amount = float(self.taxes[0].base_tax_amount)
 		print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",base_tax_amount)
 
-	debit_account = frappe.db.get_value("Company", self.company, "custom_export_reverse_charge_account")
-	print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>Debit Account:", debit_account)
-	if not debit_account:
-		frappe.throw("Please set Export Reverse Charge Account in Company.")
+		debit_account = frappe.db.get_value("Company", self.company, "custom_export_reverse_charge_account")
+		print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>Debit Account:", debit_account)
+		if not debit_account:
+			frappe.throw("Please set Export Reverse Charge Account in Company.")
 
-	taxes = self.get("taxes")[0]
+		taxes = self.get("taxes")[0]
 
-	je = frappe.get_doc({
-		"doctype": "Journal Entry",
-		"custom_entry_type": "Journal Entry",
-		"posting_date": self.posting_date,
-		"company": self.company,
-		"cheque_no": self.name,
-		"cheque_date": self.posting_date,
-		"user_remark":f"IGST Refund Against {self.name} for {self.customer}",
-		"company_gstin":frappe.db.get_value("Company",self.company,"gstin"),
-		"multi_currency": 1,
-		"accounts": [
-			{
-				"account": self.debit_to,
-				"party_type": "Customer",
-				"party": self.customer,
-				"credit_in_account_currency": taxes.tax_amount,
-				"debit_in_account_currency": 0,
-				"account_currency": self.currency,
-				"exchange_rate": self.conversion_rate,
-				"reference_type": "Sales Invoice",
-				"reference_name": self.name,
-				"reference_due_date": self.due_date
-			},
-			{
-				"account": debit_account,
-				"debit_in_account_currency": taxes.base_tax_amount,
-				"credit_in_account_currency": 0,
-				"account_currency": "INR",
-				"exchange_rate": 1.0
-			}
-		]
-	})
-	je.insert()
-	je.save()
-	je.submit()
-	self.db_set("custom_igst_refund_jv",je.name)
-	
-	# frappe.throw(str(je.accounts[0].__dict__))
+		je = frappe.get_doc({
+			"doctype": "Journal Entry",
+			"custom_entry_type": "Journal Entry",
+			"posting_date": self.posting_date,
+			"company": self.company,
+			"cheque_no": self.name,
+			"cheque_date": self.posting_date,
+			"user_remark":f"IGST Refund Against {self.name} for {self.customer}",
+			"company_gstin":frappe.db.get_value("Company",self.company,"gstin"),
+			"multi_currency": 1,
+			"accounts": [
+				{
+					"account": self.debit_to,
+					"party_type": "Customer",
+					"party": self.customer,
+					"credit_in_account_currency": taxes.tax_amount,
+					"debit_in_account_currency": 0,
+					"account_currency": self.currency,
+					"exchange_rate": self.conversion_rate,
+					"reference_type": "Sales Invoice",
+					"reference_name": self.name,
+					"reference_due_date": self.due_date
+				},
+				{
+					"account": debit_account,
+					"debit_in_account_currency": taxes.base_tax_amount,
+					"credit_in_account_currency": 0,
+					"account_currency": "INR",
+					"exchange_rate": 1.0
+				}
+			]
+		})
+		je.insert()
+		je.save()
+		je.submit()
+		self.db_set("custom_igst_refund_jv",je.name)
+		
+		# frappe.throw(str(je.accounts[0].__dict__))
 
-	frappe.msgprint(f"Journal Entry <b>{je.name}</b> created successfully.")
+		frappe.msgprint(f"Journal Entry <b>{je.name}</b> created successfully.")
 
 def create_journal_entry(self,method=None):
 	create_journal_entry_on_invoice_submit(self)
@@ -232,10 +232,27 @@ def calculate_grossweight_tareweight_packages(self,method=None):
 		self.custom_total_tare_weight += flt(item.custom_tare_weight)
 		self.custom_total_packages += flt(item.custom_no_of_packages)
 
+def cancel_linked_jvs(doc, method):
+    if doc.custom_duty_drawback_jv:
+        try:
+            dd_jv = frappe.get_doc("Journal Entry", doc.custom_duty_drawback_jv)
+            if dd_jv.docstatus == 1:
+                dd_jv.cancel()
+                frappe.msgprint(f"Duty Drawback JV {dd_jv.name} cancelled.")
+        except Exception as e:
+            frappe.throw(f"Error cancelling Duty Drawback JV: {e}")
+
+    if doc.custom_rodtep_jv:
+        try:
+            rodtep_jv = frappe.get_doc("Journal Entry", doc.custom_rodtep_jv)
+            if rodtep_jv.docstatus == 1:
+                rodtep_jv.cancel()
+                frappe.msgprint(f"RODTEP JV {rodtep_jv.name} cancelled.")
+        except Exception as e:
+            frappe.throw(f"Error cancelling RODTEP JV: {e}")
 			
 
 
 
-		
-			
+
 

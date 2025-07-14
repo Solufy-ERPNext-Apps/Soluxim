@@ -140,11 +140,13 @@ doctype_js = {"Sales Invoice" : "soluxim/customization/sales_invoice/sales_invoi
 # Hook on document methods and events
 
 doc_events = {
-	"Sales Invoice": {
-		"on_submit": "soluxim.soluxim.customization.sales_invoice.sales_invoice.create_journal_entry",
-		"on_update": "soluxim.soluxim.customization.sales_invoice.sales_invoice.calculate_freight_insurance_fob_value_duty_drawback_roadtep",
-        "validate":"soluxim.soluxim.customization.sales_invoice.sales_invoice.calculate_grossweight_tareweight_packages"
-	}
+    "Sales Invoice": {
+        "on_submit": "soluxim.soluxim.customization.sales_invoice.sales_invoice.create_journal_entry",
+        "on_update": "soluxim.soluxim.customization.sales_invoice.sales_invoice.calculate_freight_insurance_fob_value_duty_drawback_roadtep",
+        "validate":"soluxim.soluxim.customization.sales_invoice.sales_invoice.calculate_grossweight_tareweight_packages",
+        "on_cancel": "soluxim.soluxim.customization.sales_invoice.sales_invoice.cancel_linked_jvs",
+
+    }
 }
 
 # Scheduled Tasks
