@@ -155,18 +155,14 @@ function calculate_packing_size_from_packages(frm, cdt, cdn) {
 }
 
 frappe.ui.form.on("Sales Invoice Item", {
-	refresh(frm) {
-		calculate_rodtep_and_duty_drawback(frm);
-	},
+
 	custom_rodtep_rate(frm) {
 		calculate_rodtep_and_duty_drawback(frm);
 	},
 	custom_duty_drawback_rate(frm) {
 		calculate_rodtep_and_duty_drawback(frm);
 	},
-	base_fob_value(frm) {
-		calculate_rodtep_and_duty_drawback(frm);
-	}
+
 });
 
 function calculate_rodtep_and_duty_drawback(frm) {
