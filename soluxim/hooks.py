@@ -142,8 +142,10 @@ doctype_js = {"Sales Invoice" : "soluxim/customization/sales_invoice/sales_invoi
 doc_events = {
     "Sales Invoice": {
         "on_submit": "soluxim.soluxim.customization.sales_invoice.sales_invoice.create_journal_entry",
-        "on_update": "soluxim.soluxim.customization.sales_invoice.sales_invoice.calculate_freight_insurance_fob_value_duty_drawback_roadtep",
-        "validate":"soluxim.soluxim.customization.sales_invoice.sales_invoice.calculate_grossweight_tareweight_packages",
+        "validate": [
+            "soluxim.soluxim.customization.sales_invoice.sales_invoice.calculate_grossweight_tareweight_packages",
+            "soluxim.soluxim.customization.sales_invoice.sales_invoice.calculate_freight_insurance_fob_value_duty_drawback_roadtep",
+        ],
         "on_cancel": "soluxim.soluxim.customization.sales_invoice.sales_invoice.cancel_linked_jvs",
 
     }
@@ -245,4 +247,18 @@ doc_events = {
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
+
+# fixtures = [{
+# 	"doctype": "Custom Field",
+# 		"filters": {
+# 			"module": ["in", ["Soluxim"]]
+# 			}
+# 	},
+# 	{
+# 	"doctype": "Custom Script",
+# 		"filters": {
+# 			"name": ["in", ["Soluxim"]]
+# 		}
+# 	}
+# ]
 

@@ -2,80 +2,120 @@
  "Company": [
   {
    "dt": "Company",
-   "fieldname": "registration_details_for_printing",
-   "fieldtype": "Table",
-   "insert_after": "bank_details_for_printing",
-   "is_system_generated": 1,
-   "label": "Registration Details",
-   "module": "Soluxim",
-   "options": "Company Print Options"
-  },
-  {
-   "dt": "Company",
-   "fieldname": "bank_details_for_printing",
-   "fieldtype": "Table",
-   "insert_after": "logo_for_printing",
-   "is_system_generated": 1,
-   "label": "Bank Details",
-   "module": "Soluxim",
-   "options": "Company Print Options"
-  },
-  {
-   "dt": "Company",
-   "fieldname": "logo_for_printing",
-   "fieldtype": "Attach",
-   "insert_after": "show_physical_signature",
-   "is_system_generated": 1,
-   "label": "Company Logo",
+   "fieldname": "custom_column_break_ujzgf",
+   "fieldtype": "Column Break",
+   "insert_after": "custom_duty_drawback_cost_center",
    "module": "Soluxim"
   },
   {
    "dt": "Company",
-   "fieldname": "show_physical_signature",
-   "fieldtype": "Check",
-   "insert_after": "print_options",
-   "is_system_generated": 1,
-   "label": "Enable Physical Signature",
-   "module": "Soluxim"
-  },
-  {
-   "dt": "Company",
-   "fieldname": "print_options",
-   "fieldtype": "Tab Break",
-   "insert_after": "dashboard_tab",
-   "is_system_generated": 1,
-   "label": "Print Options",
-   "module": "Soluxim"
-  },
-  {
-   "dt": "Company",
-   "fieldname": "default_gst_expense_account",
+   "fieldname": "custom_rodtep_cost_center",
    "fieldtype": "Link",
-   "insert_after": "default_customs_expense_account",
-   "is_system_generated": 1,
-   "label": "Default GST Expense Account",
+   "insert_after": "custom_rodtep_income_account",
+   "label": "Rodtep Cost Center",
+   "module": "Soluxim",
+   "options": "Cost Center"
+  },
+  {
+   "dt": "Company",
+   "fieldname": "custom_rodtep_income_account",
+   "fieldtype": "Link",
+   "insert_after": "custom_rodtep_receivable_account",
+   "label": "Rodtep Income Account",
    "module": "Soluxim",
    "options": "Account"
   },
   {
    "dt": "Company",
-   "fieldname": "default_customs_payable_account",
+   "fieldname": "custom_rodtep_receivable_account",
    "fieldtype": "Link",
-   "insert_after": "default_finance_book",
-   "is_system_generated": 1,
-   "label": "Default Customs Duty Payable Account",
+   "insert_after": "custom_column_break_ujzgf",
+   "label": "Rodtep Receivable Account",
    "module": "Soluxim",
    "options": "Account"
   },
   {
    "dt": "Company",
-   "fieldname": "default_customs_expense_account",
+   "fieldname": "custom_duty_drawback_cost_center",
    "fieldtype": "Link",
-   "insert_after": "unrealized_profit_loss_account",
-   "is_system_generated": 1,
-   "label": "Default Customs Duty Expense Account",
+   "insert_after": "custom_duty_drawback_income_account",
+   "label": "Duty Drawback Cost Center",
+   "module": "Soluxim",
+   "options": "Cost Center"
+  },
+  {
+   "dt": "Company",
+   "fieldname": "custom_duty_drawback_income_account",
+   "fieldtype": "Link",
+   "insert_after": "custom_duty_drawback_receivable_account",
+   "label": "Duty Drawback Income Account",
    "module": "Soluxim",
    "options": "Account"
+  },
+  {
+   "dt": "Company",
+   "fieldname": "custom_duty_drawback_receivable_account",
+   "fieldtype": "Link",
+   "insert_after": "custom_duty_drawback_and_rodtep_accounts",
+   "label": "Duty Drawback Receivable Account",
+   "module": "Soluxim",
+   "options": "Account"
+  },
+  {
+   "dt": "Company",
+   "fieldname": "custom_duty_drawback_and_rodtep_accounts",
+   "fieldtype": "Section Break",
+   "insert_after": "custom_export_reverse_charge_account",
+   "label": "Duty Drawback and Rodtep Accounts",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Company",
+   "fieldname": "pan",
+   "fieldtype": "Data",
+   "insert_after": "gstin",
+   "is_system_generated": 1,
+   "label": "PAN",
+   "module": "Soluxim",
+   "read_only_depends_on": "eval: doc.gstin"
+  },
+  {
+   "dt": "Company",
+   "fieldname": "tax_details_section",
+   "fieldtype": "Section Break",
+   "insert_after": "parent_company",
+   "is_system_generated": 1,
+   "label": "Tax Details",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Company",
+   "fieldname": "gstin",
+   "fieldtype": "Autocomplete",
+   "insert_after": "tax_details_section",
+   "is_system_generated": 1,
+   "label": "GSTIN / UIN",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Company",
+   "fieldname": "tax_details_column_break",
+   "fieldtype": "Column Break",
+   "insert_after": "pan",
+   "is_system_generated": 1,
+   "module": "Soluxim"
+  },
+  {
+   "default": "Unregistered",
+   "dt": "Company",
+   "fieldname": "gst_category",
+   "fieldtype": "Select",
+   "insert_after": "tax_details_column_break",
+   "is_system_generated": 1,
+   "label": "GST Category",
+   "module": "Soluxim",
+   "options": "Registered Regular\nRegistered Composition\nUnregistered\nSEZ\nOverseas\nDeemed Export\nUIN Holders\nTax Deductor\nTax Collector\nInput Service Distributor",
+   "reqd": 1
   },
   {
    "default": "18.0",
@@ -91,52 +131,90 @@
    "options": "0.0\n0.25\n1.0\n3.0\n1.5\n5.0\n6.0\n7.5\n0.1\n12.0\n18.0\n28.0"
   },
   {
-   "default": "Unregistered",
    "dt": "Company",
-   "fieldname": "gst_category",
-   "fieldtype": "Select",
-   "insert_after": "tax_details_column_break",
+   "fieldname": "default_customs_expense_account",
+   "fieldtype": "Link",
+   "insert_after": "unrealized_profit_loss_account",
    "is_system_generated": 1,
-   "label": "GST Category",
+   "label": "Default Customs Duty Expense Account",
    "module": "Soluxim",
-   "options": "Registered Regular\nRegistered Composition\nUnregistered\nSEZ\nOverseas\nDeemed Export\nUIN Holders\nTax Deductor\nTax Collector\nInput Service Distributor",
-   "reqd": 1
+   "options": "Account"
   },
   {
    "dt": "Company",
-   "fieldname": "tax_details_column_break",
-   "fieldtype": "Column Break",
-   "insert_after": "pan",
+   "fieldname": "default_customs_payable_account",
+   "fieldtype": "Link",
+   "insert_after": "default_finance_book",
    "is_system_generated": 1,
-   "module": "Soluxim"
-  },
-  {
-   "dt": "Company",
-   "fieldname": "gstin",
-   "fieldtype": "Autocomplete",
-   "insert_after": "tax_details_section",
-   "is_system_generated": 1,
-   "label": "GSTIN / UIN",
-   "module": "Soluxim"
-  },
-  {
-   "dt": "Company",
-   "fieldname": "tax_details_section",
-   "fieldtype": "Section Break",
-   "insert_after": "parent_company",
-   "is_system_generated": 1,
-   "label": "Tax Details",
-   "module": "Soluxim"
-  },
-  {
-   "dt": "Company",
-   "fieldname": "pan",
-   "fieldtype": "Data",
-   "insert_after": "gstin",
-   "is_system_generated": 1,
-   "label": "PAN",
+   "label": "Default Customs Duty Payable Account",
    "module": "Soluxim",
-   "read_only_depends_on": "eval: doc.gstin"
+   "options": "Account"
+  },
+  {
+   "dt": "Company",
+   "fieldname": "default_gst_expense_account",
+   "fieldtype": "Link",
+   "insert_after": "default_customs_expense_account",
+   "is_system_generated": 1,
+   "label": "Default GST Expense Account",
+   "module": "Soluxim",
+   "options": "Account"
+  },
+  {
+   "dt": "Company",
+   "fieldname": "print_options",
+   "fieldtype": "Tab Break",
+   "insert_after": "dashboard_tab",
+   "is_system_generated": 1,
+   "label": "Print Options",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Company",
+   "fieldname": "show_physical_signature",
+   "fieldtype": "Check",
+   "insert_after": "print_options",
+   "is_system_generated": 1,
+   "label": "Enable Physical Signature",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Company",
+   "fieldname": "logo_for_printing",
+   "fieldtype": "Attach",
+   "insert_after": "show_physical_signature",
+   "is_system_generated": 1,
+   "label": "Company Logo",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Company",
+   "fieldname": "bank_details_for_printing",
+   "fieldtype": "Table",
+   "insert_after": "logo_for_printing",
+   "is_system_generated": 1,
+   "label": "Bank Details",
+   "module": "Soluxim",
+   "options": "Company Print Options"
+  },
+  {
+   "dt": "Company",
+   "fieldname": "registration_details_for_printing",
+   "fieldtype": "Table",
+   "insert_after": "bank_details_for_printing",
+   "is_system_generated": 1,
+   "label": "Registration Details",
+   "module": "Soluxim",
+   "options": "Company Print Options"
+  },
+  {
+   "dt": "Company",
+   "fieldname": "custom_export_reverse_charge_account",
+   "fieldtype": "Link",
+   "insert_after": "chart_of_accounts",
+   "label": "Export Reverse Charge Account",
+   "module": "Soluxim",
+   "options": "Account"
   }
  ]
 }

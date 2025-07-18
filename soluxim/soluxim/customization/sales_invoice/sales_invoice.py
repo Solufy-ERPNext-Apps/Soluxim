@@ -87,7 +87,7 @@ def calculate_freight_and_insurance(self,method=None):
 		for item in self.items:
 			if self.total_freight and self.total_qty:
 				item.freight = item.qty * self.total_freight/self.total_qty
-				print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",item.freight)
+				# frappe.msgprint(f"Freight for {item.item_code} is {item.freight}")
 				item.base_freight = item.freight * self.conversion_rate
 			if self.total_insurance and self.total_qty:
 				item.insurance = item.qty * self.total_insurance/self.total_qty
