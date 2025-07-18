@@ -291,7 +291,6 @@ function calculate_freight_and_insurance(frm) {
 			if (item.custom_duty_drawback_rate && item.base_fob_value) {
 				drawback_amt = (flt(item.base_fob_value) * flt(item.custom_duty_drawback_rate)) / 100;
 			}
-			// console.log("::::::::::::::::::::::::::::::::::::;")
 			total_duty_drawback += drawback_amt;
 			frappe.model.set_value(cdt, cdn, "custom_duty_drawback_amount_company_currency", drawback_amt);
 			frm.set_value("total_rodtep", total_rodtep);

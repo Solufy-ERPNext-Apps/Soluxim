@@ -125,15 +125,15 @@ def calculate_duty_drawback_and_roadtep(self, method=None):
 
 	for item in self.items:
 		# Duty Drawback
-		if item.custom_duty_drawback_rate and item.fob_value:
-			item.custom_duty_drawback_amount_company_currency = (flt(item.fob_value) * flt(item.custom_duty_drawback_rate) / 100)
+		if item.custom_duty_drawback_rate and item.base_fob_value:
+			item.custom_duty_drawback_amount_company_currency = (flt(item.base_fob_value) * flt(item.custom_duty_drawback_rate) / 100)
 		else:
 			item.custom_duty_drawback_amount_company_currency = 0
 		self.total_duty_drawback += flt(item.custom_duty_drawback_amount_company_currency)
 
 		# Roadtep
-		if item.custom_rodtep_rate and item.fob_value:
-			item.custom_rodtep_amount_company_currency = (flt(item.fob_value) * flt(item.custom_rodtep_rate) / 100)
+		if item.custom_rodtep_rate and item.base_fob_value:
+			item.custom_rodtep_amount_company_currency = (flt(item.base_fob_value) * flt(item.custom_rodtep_rate) / 100)
 		else:
 			item.custom_rodtep_amount_company_currency = 0
 		self.total_rodtep += flt(item.custom_rodtep_amount_company_currency)
