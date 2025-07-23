@@ -185,13 +185,14 @@ def roadtep_journal_entry(self,method=None):
 		# cost_center,receivable_account,income_account = frappe.db.get_values("Company",self.company,["custom_duty_drawback_cost_center","custom_duty_drawback_receivable_account","custom_duty_drawback_income_account"])
 		company = frappe.db.get_all("Company", filters={"name":self.company},fields=["custom_rodtep_receivable_account","custom_rodtep_income_account","custom_rodtep_cost_center"])[0]
 
-		if not company["custom_rodtep_receivable_account"]:
-			frappe.throw("Select the Duty Drawback Account in Company")
-		if not company["custom_rodtep_income_account"]:
-			frappe.throw("Select the Duty Drawback Account in Company")
-		if not company["custom_rodtep_cost_center"]:
-			frappe.throw("Select the Duty Drawback Account in Company")
-	
+		if not company.get("custom_rodtep_receivable_account"):
+			print(":::::::::::::::::::::::::::::::::::::::::::",company)
+			frappe.throw("Select the Roadtep Account in Company")
+		if not company.get("custom_rodtep_income_account"):
+			frappe.throw("Select the Roadtep Account in Company")
+		if not company.get("custom_rodtep_cost_center"):
+			frappe.throw("Select the Roadtep Account in Company")
+
 		je = frappe.get_doc({
 			"doctype":"Journal Entry",
 			"custom_entry_type":"Roadtep Entry",
@@ -203,19 +204,19 @@ def roadtep_journal_entry(self,method=None):
 			"company_gstin":frappe.db.get_value("Company",self.company,"gstin"),
 			"accounts":[
 				{
-					"account":company["custom_rodtep_income_account"],
+					"account":company.get("custom_rodtep_income_account"),
 					"credit_in_account_currency": self.total_rodtep,
-					"cost_center": company["custom_rodtep_cost_center"]
+					"cost_center": company.get("custom_rodtep_cost_center")
 				},
 				{
-					"account": company["custom_rodtep_receivable_account"],
+					"account": company.get("custom_rodtep_receivable_account"),
 					"debit_in_account_currency": self.total_rodtep,
-					"cost_center": company["custom_rodtep_cost_center"]
+					"cost_center": company.get("custom_rodtep_cost_center")
 				}
 			]
 		})
-
-		je.insert()
+		print("###############",company.get("custom_rodtep_income_account"),company.get("custom_rodtep_receivable_account"),company.get("custom_rodtep_cost_center"))
+		je.insert(ignore_mandatory=True)
 		je.save()
 		je.submit()
 		self.db_set("custom_rodtep_jv",je.name)
@@ -233,23 +234,23 @@ def calculate_grossweight_tareweight_packages(self,method=None):
 		self.custom_total_packages += flt(item.custom_no_of_packages)
 
 def cancel_linked_jvs(doc, method):
-    if doc.custom_duty_drawback_jv:
-        try:
-            dd_jv = frappe.get_doc("Journal Entry", doc.custom_duty_drawback_jv)
-            if dd_jv.docstatus == 1:
-                dd_jv.cancel()
-                frappe.msgprint(f"Duty Drawback JV {dd_jv.name} cancelled.")
-        except Exception as e:
-            frappe.throw(f"Error cancelling Duty Drawback JV: {e}")
+	if doc.custom_duty_drawback_jv:
+		try:
+			dd_jv = frappe.get_doc("Journal Entry", doc.custom_duty_drawback_jv)
+			if dd_jv.docstatus == 1:
+				dd_jv.cancel()
+				frappe.msgprint(f"Duty Drawback JV {dd_jv.name} cancelled.")
+		except Exception as e:
+			frappe.throw(f"Error cancelling Duty Drawback JV: {e}")
 
-    if doc.custom_rodtep_jv:
-        try:
-            rodtep_jv = frappe.get_doc("Journal Entry", doc.custom_rodtep_jv)
-            if rodtep_jv.docstatus == 1:
-                rodtep_jv.cancel()
-                frappe.msgprint(f"RODTEP JV {rodtep_jv.name} cancelled.")
-        except Exception as e:
-            frappe.throw(f"Error cancelling RODTEP JV: {e}")
+	if doc.custom_rodtep_jv:
+		try:
+			rodtep_jv = frappe.get_doc("Journal Entry", doc.custom_rodtep_jv)
+			if rodtep_jv.docstatus == 1:
+				rodtep_jv.cancel()
+				frappe.msgprint(f"RODTEP JV {rodtep_jv.name} cancelled.")
+		except Exception as e:
+			frappe.throw(f"Error cancelling RODTEP JV: {e}")
 			
 
 
