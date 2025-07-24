@@ -1,14 +1,18 @@
 frappe.ui.form.on("Sales Invoice", {
 	custom_freight_calculated: function (frm) {
 		if (
-			frm.doc.custom_freight_calculated === "By Amount" &&
+			frm.doc.custom_freight_calculated === "By Amount" ||
 			frm.doc.custom_freight_calculated === "By Qty"
 		) {
-			frm.set_df_property("total_freight", "read_only", 1);
-			frm.set_df_property("total_insurance", "read_only", 1);
-		} else {
 			frm.set_df_property("total_freight", "read_only", 0);
 			frm.set_df_property("total_insurance", "read_only", 0);
+			frm.fields_dict.items.grid.update_docfield_property("freight", "read_only", 1);
+			frm.fields_dict.items.grid.update_docfield_property("insurance", "read_only", 1);
+		} else {
+			frm.set_df_property("total_freight", "read_only", 1);
+			frm.set_df_property("total_insurance", "read_only", 1);
+			frm.fields_dict.items.grid.update_docfield_property("freight", "read_only", 0);
+			frm.fields_dict.items.grid.update_docfield_property("insurance", "read_only", 0);
 		}
 		calculate_freight_and_insurance(frm);
 	},
