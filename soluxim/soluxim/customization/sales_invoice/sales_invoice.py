@@ -145,11 +145,11 @@ def duty_drawback_journal_entry(self,method=None):
 		company = frappe.db.get_all("Company", filters={"name":self.company},fields=["custom_duty_drawback_cost_center","custom_duty_drawback_receivable_account","custom_duty_drawback_income_account"])[0]
 
 		if not company["custom_duty_drawback_income_account"]:
-			frappe.throw("Select the Duty Drawback Account in Company")
+			frappe.throw("Select the Duty Drawback Income Account in Company")
 		if not company["custom_duty_drawback_receivable_account"]:
-			frappe.throw("Select the Duty Drawback Account in Company")
+			frappe.throw("Select the Duty Drawback Receivable Account in Company")
 		if not company["custom_duty_drawback_cost_center"]:
-			frappe.throw("Select the Duty Drawback Account in Company")
+			frappe.throw("Select the Duty Drawback Cost Center in Company")
 	
 		je = frappe.get_doc({
 			"doctype":"Journal Entry",
@@ -187,11 +187,11 @@ def roadtep_journal_entry(self,method=None):
 
 		if not company.get("custom_rodtep_receivable_account"):
 			print(":::::::::::::::::::::::::::::::::::::::::::",company)
-			frappe.throw("Select the Roadtep Account in Company")
+			frappe.throw("Select the Roadtep Receivable Account in Company")
 		if not company.get("custom_rodtep_income_account"):
-			frappe.throw("Select the Roadtep Account in Company")
+			frappe.throw("Select the Roadtep Income Account in Company")
 		if not company.get("custom_rodtep_cost_center"):
-			frappe.throw("Select the Roadtep Account in Company")
+			frappe.throw("Select the Roadtep Cost center in Company")
 
 		je = frappe.get_doc({
 			"doctype":"Journal Entry",
