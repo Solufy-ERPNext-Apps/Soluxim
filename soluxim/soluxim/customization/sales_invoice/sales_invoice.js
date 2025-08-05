@@ -138,6 +138,9 @@ frappe.ui.form.on('Sales Invoice Item', {
 		calculate_tare_weights(frm, cdt, cdn);
 		calculate_exim_totals(frm);
 	},
+	custom_tare_weight_per_package: function(frm,cdt,cdn){
+		calculate_tare_weight_per_package(frm,cdt,cdn);
+	},
 	custom_packing_size: function(frm,cdt,cdn){
 		calculate_packing_size_from_packages(frm, cdt, cdn);
 		calculate_exim_totals(frm);
@@ -145,10 +148,12 @@ frappe.ui.form.on('Sales Invoice Item', {
 	custom_no_of_packages: function(frm,cdt,cdn){
 		calculate_packages_from_packing_size(frm, cdt, cdn);
 		calculate_exim_totals(frm);
+		calculate_tare_weight_per_package(frm, cdt, cdn);
 	},
 	qty: function(frm, cdt, cdn) {
 		calculate_freight_and_insurance(frm);
 		calculate_exim_totals(frm);
+		net_weight(frm,cdt,cdn);
 	},
 	custom_rodtep_rate: function(frm, cdt, cdn) {
 		calculate_freight_and_insurance(frm);
@@ -179,6 +184,7 @@ function calculate_tare_weights(frm, cdt, cdn){
 	let row = locals[cdt][cdn];
 	if (row.qty && row.custom_gross_wt){
 		frappe.model.set_value(cdt, cdn, "custom_tare_weight",  row.custom_gross_wt - row.qty);
+		// frappe.model.set_value(cdt, cdn, "custom_tare_weight", row.custom_no_of_packages * row.custom_tare_weight_per_package);
 	}
 	else {
 		frappe.model.set_value(cdt, cdn, "custom_gross_wt", row.qty);
@@ -187,7 +193,7 @@ function calculate_tare_weights(frm, cdt, cdn){
 function calculate_gross_weights(frm, cdt, cdn){
 	let row = locals[cdt][cdn];
 	if (row.qty && row.custom_tare_weight){
-		frappe.model.set_value(cdt, cdn, "custom_gross_wt",  row.qty + row.custom_tare_weight);
+		frappe.model.set_value(cdt, cdn, "custom_gross_wt",  row.custom_net_weight + row.custom_tare_weight);
 		frm.set_value("custom_total_gross_weight", row.custom_gross_wt);
 	}
 	else {
@@ -213,9 +219,24 @@ function calculate_packing_size_from_packages(frm, cdt, cdn) {
 		frappe.model.set_value(cdt, cdn, "custom_no_of_packages", 0);
 	}
 }
+function calculate_tare_weight_per_package(frm, cdt, cdn) {
+    let row = locals[cdt][cdn];
+    console.log("Called the function tare weight per package");
+    if (row.custom_tare_weight_per_package && row.custom_no_of_packages) {
+        let tare_weight = row.custom_no_of_packages * row.custom_tare_weight_per_package;
+        frappe.model.set_value(cdt, cdn, "custom_tare_weight", tare_weight);
+    } else {
+        frappe.model.set_value(cdt, cdn, "custom_tare_weight", 0);
+    }
+}
+function net_weight(frm,cdt,cdn){
+	let row = locals[cdt][cdn];
+	if(row.qty){
+		frappe.model.set_value(cdt,cdn,"custom_net_weight",row.qty);
+	}
+}
 function calculate_exim_totals(frm) {
-
-	console.log("test ....   call calculate_exim_totals")
+	// console.log("test ....   call calculate_exim_totals")
 	let total_tare = 0;
 	let total_gross = 0;
 	let total_packages = 0;
@@ -238,6 +259,7 @@ function calculate_freight_and_insurance(frm) {
 	frappe.db.get_value("Address", frm.doc.customer_address, "country").then(r => {
 		console.log("......", r.message?.country, r.message);
 		if (!r.message || r.message.country === "India") return;
+		frm.set_value("is_export_with_gst",1);
 		let total_fob_value = 0;
 		let total_rodtep=0;
 		let total_duty_drawback=0;

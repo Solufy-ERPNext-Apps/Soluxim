@@ -69,6 +69,7 @@ def calculate_freight_insurance_fob_value_duty_drawback_roadtep(self,method=None
 	if country:
 		country = frappe.get_value("Address",country,"country")
 	if self.gst_category == "Overseas" and country != "India":
+		self.is_export_with_gst = 1
 		calculate_freight_and_insurance(self)
 		calculate_duty_drawback_and_roadtep(self)
 
@@ -232,6 +233,7 @@ def calculate_grossweight_tareweight_packages(self,method=None):
 		self.custom_total_gross_weight += flt(item.custom_gross_wt)
 		self.custom_total_tare_weight += flt(item.custom_tare_weight)
 		self.custom_total_packages += flt(item.custom_no_of_packages)
+		
 
 def cancel_linked_jvs(doc, method):
 	if doc.custom_duty_drawback_jv:
