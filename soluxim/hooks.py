@@ -27,7 +27,7 @@ after_migrate = "soluxim.migrate.after_migrate"
 
 # include js, css files in header of desk.html
 # app_include_css = "/assets/soluxim/css/soluxim.css"
-# app_include_js = "/assets/soluxim/js/soluxim.js"
+app_include_js = "public/js/transaction.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/soluxim/css/soluxim.css"
@@ -145,6 +145,7 @@ doc_events = {
         "validate": [
             "soluxim.soluxim.customization.sales_invoice.sales_invoice.calculate_grossweight_tareweight_packages",
             "soluxim.soluxim.customization.sales_invoice.sales_invoice.calculate_freight_insurance_fob_value_duty_drawback_roadtep",
+            "soluxim.soluxim.customization.sales_invoice.sales_invoice.setpayment_schedule"
         ],
         "on_cancel": "soluxim.soluxim.customization.sales_invoice.sales_invoice.cancel_linked_jvs",
 
@@ -180,9 +181,7 @@ doc_events = {
 # Overriding Methods
 # ------------------------------
 #
-# override_whitelisted_methods = {
-# 	"frappe.desk.doctype.event.event.get_events": "soluxim.event.get_events"
-# }
+
 #
 # each overriding function accepts a `data` argument;
 # generated from the base implementation of the doctype dashboard,
