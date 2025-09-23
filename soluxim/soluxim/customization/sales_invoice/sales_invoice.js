@@ -38,9 +38,10 @@ frappe.ui.form.on("Sales Invoice", {
 	},
 	incoterm: function (frm) {
 		calculate_freight_and_insurance(frm);
-	}
+	},
 
 });
+
 
 function update_currency_labels(frm) {
 	if (!frm.doc.currency || !frm.doc.company) return;
