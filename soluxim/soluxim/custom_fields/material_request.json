@@ -1,0 +1,22 @@
+{
+ "Material Request": [
+  {
+   "dt": "Material Request",
+   "fieldname": "custom_remarks",
+   "fieldtype": "Small Text",
+   "insert_after": "terms",
+   "label": "Remarks",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Material Request",
+   "fieldname": "product_category",
+   "fieldtype": "Link",
+   "insert_after": "amended_from",
+   "is_system_generated": 1,
+   "label": "Product Category",
+   "module": "Soluxim",
+   "options": "Product Category"
+  }
+ ]
+}
