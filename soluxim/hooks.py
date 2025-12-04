@@ -145,6 +145,7 @@ doc_events = {
         "validate": [
             "soluxim.soluxim.customization.sales_invoice.sales_invoice.calculate_grossweight_tareweight_packages",
             "soluxim.soluxim.customization.sales_invoice.sales_invoice.calculate_freight_insurance_fob_value_duty_drawback_roadtep"
+            
             # "soluxim.soluxim.customization.sales_invoice.sales_invoice.setpayment_schedule"
         ],
         "on_cancel": "soluxim.soluxim.customization.sales_invoice.sales_invoice.cancel_linked_jvs",
