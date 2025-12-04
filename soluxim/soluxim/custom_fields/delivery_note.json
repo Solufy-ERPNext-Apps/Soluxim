@@ -2,6 +2,55 @@
  "Delivery Note": [
   {
    "dt": "Delivery Note",
+   "fieldname": "custom_final_destination",
+   "fieldtype": "Data",
+   "insert_after": "custom_port_of_discharge",
+   "label": "Final Destination ",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Delivery Note",
+   "fieldname": "custom_port_of_discharge",
+   "fieldtype": "Link",
+   "insert_after": "custom_port_of_loading",
+   "label": "Port Of Discharge ",
+   "module": "Soluxim",
+   "options": "Port Details"
+  },
+  {
+   "dt": "Delivery Note",
+   "fieldname": "custom_column_break_mtpwv",
+   "fieldtype": "Column Break",
+   "insert_after": "custom_delivery_terms",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Delivery Note",
+   "fieldname": "custom_delivery_terms",
+   "fieldtype": "Small Text",
+   "insert_after": "custom_vesselflight_no",
+   "label": "Delivery Terms ",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Delivery Note",
+   "fieldname": "custom_vesselflight_no",
+   "fieldtype": "Data",
+   "insert_after": "custom_mode_of_shipment",
+   "label": "Vessel/Flight No ",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Delivery Note",
+   "fieldname": "custom_mode_of_shipment",
+   "fieldtype": "Select",
+   "insert_after": "custom_country_of_origin_of_goods",
+   "label": "Mode of Shipment ",
+   "module": "Soluxim",
+   "options": "\nBY Train\nBy Air\nBy Road\nBy Sea"
+  },
+  {
+   "dt": "Delivery Note",
    "fieldname": "custom_country_of_destination",
    "fieldtype": "Link",
    "insert_after": "custom_final_destination",
@@ -11,28 +60,11 @@
   },
   {
    "dt": "Delivery Note",
-   "fieldname": "custom_final_destination",
-   "fieldtype": "Data",
-   "insert_after": "custom_port_of_discharge_",
-   "label": "Final Destination ",
-   "module": "Soluxim"
-  },
-  {
-   "dt": "Delivery Note",
    "fieldname": "custom_marks_and_no",
    "fieldtype": "Small Text",
    "insert_after": "custom_country_of_destination",
    "label": "Marks and No ",
    "module": "Soluxim"
-  },
-  {
-   "dt": "Delivery Note",
-   "fieldname": "custom_port_of_discharge_",
-   "fieldtype": "Link",
-   "insert_after": "custom_port_of_loading",
-   "label": "Port Of Discharge ",
-   "module": "Soluxim",
-   "options": "Port Details"
   },
   {
    "dt": "Delivery Note",
@@ -45,44 +77,12 @@
   },
   {
    "dt": "Delivery Note",
-   "fieldname": "custom_delivery_terms_",
-   "fieldtype": "Small Text",
-   "insert_after": "custom_vesselflight_no",
-   "label": "Delivery Terms ",
-   "module": "Soluxim"
-  },
-  {
-   "dt": "Delivery Note",
-   "fieldname": "custom_vesselflight_no",
-   "fieldtype": "Data",
-   "insert_after": "custom_mode_of_shipment_",
-   "label": "Vessel/Flight No ",
-   "module": "Soluxim"
-  },
-  {
-   "dt": "Delivery Note",
-   "fieldname": "custom_mode_of_shipment_",
-   "fieldtype": "Select",
-   "insert_after": "custom_country_of_origin_of_goods",
-   "label": "Mode of Shipment ",
-   "module": "Soluxim",
-   "options": "\nBY Train\nBy Air\nBy Road\nBy Sea"
-  },
-  {
-   "dt": "Delivery Note",
    "fieldname": "custom_country_of_origin_of_goods",
    "fieldtype": "Link",
    "insert_after": "custom_exim",
    "label": "Country of origin of goods ",
    "module": "Soluxim",
    "options": "Country"
-  },
-  {
-   "dt": "Delivery Note",
-   "fieldname": "custom_column_break_mtpwv",
-   "fieldtype": "Column Break",
-   "insert_after": "custom_delivery_terms_",
-   "module": "Soluxim"
   },
   {
    "depends_on": "eval:doc.gst_category == \"Overseas\"",
