@@ -1,6 +1,30 @@
 {
  "Sales Invoice": [
   {
+   "allow_on_submit": 1,
+   "depends_on": "eval:doc.custom_mode_of_shipment != ['By Air']",
+   "dt": "Sales Invoice",
+   "fieldname": "custom_bl_no",
+   "fieldtype": "Data",
+   "insert_after": "custom_mode_of_shipment",
+   "is_system_generated": 1,
+   "label": "BL No ",
+   "module": "Soluxim",
+   "no_copy": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "depends_on": "eval:doc.custom_mode_of_shipment != ['By Air']",
+   "dt": "Sales Invoice",
+   "fieldname": "custom_bl_date",
+   "fieldtype": "Date",
+   "insert_after": "custom_bl_no",
+   "is_system_generated": 1,
+   "label": "BL Date ",
+   "module": "Soluxim",
+   "no_copy": 1
+  },
+  {
    "dt": "Sales Invoice",
    "fieldname": "custom_insurance_policy_company",
    "fieldtype": "Data",
@@ -628,26 +652,6 @@
    "insert_after": "custom_vesselflight_no",
    "is_system_generated": 1,
    "module": "Soluxim"
-  },
-  {
-   "dt": "Sales Invoice",
-   "fieldname": "custom_bl_date",
-   "fieldtype": "Date",
-   "insert_after": "custom_bl_no",
-   "is_system_generated": 1,
-   "label": "BL Date ",
-   "module": "Soluxim",
-   "no_copy": 1
-  },
-  {
-   "dt": "Sales Invoice",
-   "fieldname": "custom_bl_no",
-   "fieldtype": "Data",
-   "insert_after": "custom_mode_of_shipment",
-   "is_system_generated": 1,
-   "label": "BL No ",
-   "module": "Soluxim",
-   "no_copy": 1
   },
   {
    "dt": "Sales Invoice",
