@@ -1,6 +1,64 @@
 {
  "Sales Invoice": [
   {
+   "allow_on_submit": 1,
+   "depends_on": "eval:doc.custom_mode_of_shipment != ['By Air']",
+   "dt": "Sales Invoice",
+   "fieldname": "custom_bl_no",
+   "fieldtype": "Data",
+   "insert_after": "custom_mode_of_shipment",
+   "is_system_generated": 1,
+   "label": "BL No ",
+   "module": "Soluxim",
+   "no_copy": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "depends_on": "eval:doc.custom_mode_of_shipment != ['By Air']",
+   "dt": "Sales Invoice",
+   "fieldname": "custom_bl_date",
+   "fieldtype": "Date",
+   "insert_after": "custom_bl_no",
+   "is_system_generated": 1,
+   "label": "BL Date ",
+   "module": "Soluxim",
+   "no_copy": 1
+  },
+  {
+   "dt": "Sales Invoice",
+   "fieldname": "custom_insurance_policy_company",
+   "fieldtype": "Data",
+   "insert_after": "custom_marine_policy_no",
+   "label": "Insurance Policy Company",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Sales Invoice",
+   "fieldname": "custom_marine_policy_no",
+   "fieldtype": "Data",
+   "insert_after": "custom_awb_date",
+   "label": "Marine Policy No.",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Sales Invoice",
+   "fieldname": "custom_notify_party",
+   "fieldtype": "Table",
+   "insert_after": "custom_section_break_ej5eo",
+   "is_system_generated": 1,
+   "label": "Notify Party",
+   "module": "Soluxim",
+   "options": "Notify Child"
+  },
+  {
+   "dt": "Sales Invoice",
+   "fieldname": "custom_section_break_ej5eo",
+   "fieldtype": "Section Break",
+   "insert_after": "timesheets",
+   "is_system_generated": 1,
+   "module": "Soluxim"
+  },
+  {
    "default": "0",
    "dt": "Sales Invoice",
    "fieldname": "is_reverse_charge",
@@ -374,20 +432,143 @@
   },
   {
    "dt": "Sales Invoice",
-   "fieldname": "custom_marks__nos",
-   "fieldtype": "Small Text",
-   "insert_after": "custom_lut_detail",
-   "label": "Marks & Nos",
-   "module": "Soluxim"
+   "fieldname": "custom_exim",
+   "fieldtype": "Table",
+   "insert_after": "custom_section_break_76ui2",
+   "is_system_generated": 1,
+   "label": "Exim",
+   "module": "Soluxim",
+   "options": "Notify Child"
   },
   {
    "dt": "Sales Invoice",
    "fieldname": "custom_lut_detail",
    "fieldtype": "Link",
    "insert_after": "custom_terms_of_delievery",
+   "is_system_generated": 1,
    "label": "Lut Detail",
    "module": "Soluxim",
    "options": "LUT Details"
+  },
+  {
+   "dt": "Sales Invoice",
+   "fieldname": "custom_section_break_76ui2",
+   "fieldtype": "Section Break",
+   "insert_after": "territory",
+   "is_system_generated": 1,
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Sales Invoice",
+   "fieldname": "custom_marks_and_no",
+   "fieldtype": "Small Text",
+   "insert_after": "custom_lut_detail",
+   "is_system_generated": 1,
+   "label": "Marks and No",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Sales Invoice",
+   "fieldname": "custom_country_of_origin_of_goods",
+   "fieldtype": "Link",
+   "insert_after": "custom_column_break_p1tlx",
+   "is_system_generated": 1,
+   "label": "Country of origin of goods",
+   "module": "Soluxim",
+   "no_copy": 1,
+   "options": "Country"
+  },
+  {
+   "dt": "Sales Invoice",
+   "fieldname": "custom_port_of_loading",
+   "fieldtype": "Link",
+   "insert_after": "custom_exim_shipping_details",
+   "is_system_generated": 1,
+   "label": "Port Of Loading",
+   "module": "Soluxim",
+   "no_copy": 1,
+   "options": "Port Details"
+  },
+  {
+   "dt": "Sales Invoice",
+   "fieldname": "custom_port_of_discharge",
+   "fieldtype": "Link",
+   "insert_after": "custom_port_of_loading",
+   "is_system_generated": 1,
+   "label": "Port Of Discharge",
+   "module": "Soluxim",
+   "no_copy": 1,
+   "options": "Port Details"
+  },
+  {
+   "dt": "Sales Invoice",
+   "fieldname": "custom_country_of_destination",
+   "fieldtype": "Link",
+   "insert_after": "custom_country_of_origin_of_goods",
+   "is_system_generated": 1,
+   "label": "Country Of Destination",
+   "module": "Soluxim",
+   "no_copy": 1,
+   "options": "Country"
+  },
+  {
+   "dt": "Sales Invoice",
+   "fieldname": "custom_final_destination",
+   "fieldtype": "Data",
+   "insert_after": "custom_port_of_discharge",
+   "is_system_generated": 1,
+   "label": "Final Destination",
+   "module": "Soluxim",
+   "no_copy": 1
+  },
+  {
+   "dt": "Sales Invoice",
+   "fieldname": "custom_mode_of_shipment",
+   "fieldtype": "Select",
+   "insert_after": "custom_final_destination",
+   "is_system_generated": 1,
+   "label": "Mode of Shipment",
+   "module": "Soluxim",
+   "no_copy": 1,
+   "options": "\nBY Train\nBy Air\nBy Road\nBy Sea"
+  },
+  {
+   "dt": "Sales Invoice",
+   "fieldname": "custom_vesselflight_no",
+   "fieldtype": "Data",
+   "insert_after": "custom_mode_of_shipment",
+   "is_system_generated": 1,
+   "label": "Vessel/Flight No",
+   "module": "Soluxim",
+   "no_copy": 1
+  },
+  {
+   "dt": "Sales Invoice",
+   "fieldname": "custom_delivery_terms",
+   "fieldtype": "Small Text",
+   "insert_after": "custom_country_of_destination",
+   "is_system_generated": 1,
+   "label": "Delivery Terms",
+   "module": "Soluxim"
+  },
+  {
+   "depends_on": "eval:doc.custom_mode_of_shipment == ['By Air']",
+   "dt": "Sales Invoice",
+   "fieldname": "custom_awb_date",
+   "fieldtype": "Date",
+   "insert_after": "custom_awb_no",
+   "label": "AWB Date",
+   "mandatory_depends_on": "eval:doc.custom_mode_of_shipment == ['By Air']",
+   "module": "Soluxim"
+  },
+  {
+   "depends_on": "eval:doc.custom_mode_of_shipment == ['By Air']",
+   "dt": "Sales Invoice",
+   "fieldname": "custom_awb_no",
+   "fieldtype": "Data",
+   "insert_after": "custom_vesselflight_no",
+   "label": "AWB No",
+   "module": "Soluxim"
   },
   {
    "dt": "Sales Invoice",
@@ -395,22 +576,6 @@
    "fieldtype": "Small Text",
    "insert_after": "custom_rex_declaration",
    "label": "Terms of Delievery",
-   "module": "Soluxim"
-  },
-  {
-   "dt": "Sales Invoice",
-   "fieldname": "custom_exim",
-   "fieldtype": "Table",
-   "insert_after": "custom_section_break_76ui2",
-   "label": "Exim",
-   "module": "Soluxim",
-   "options": "Notify Child"
-  },
-  {
-   "dt": "Sales Invoice",
-   "fieldname": "custom_section_break_76ui2",
-   "fieldtype": "Section Break",
-   "insert_after": "territory",
    "module": "Soluxim"
   },
   {
@@ -482,106 +647,11 @@
   },
   {
    "dt": "Sales Invoice",
-   "fieldname": "custom_country_of_destination",
-   "fieldtype": "Link",
-   "insert_after": "custom_country_of_origin_of_goods",
-   "is_system_generated": 1,
-   "label": "Country Of Destination ",
-   "module": "Soluxim",
-   "no_copy": 1,
-   "options": "Country"
-  },
-  {
-   "dt": "Sales Invoice",
-   "fieldname": "custom_country_of_origin_of_goods",
-   "fieldtype": "Link",
-   "insert_after": "custom_column_break_p1tlx",
-   "is_system_generated": 1,
-   "label": "Country of Origin Of Goods ",
-   "module": "Soluxim",
-   "no_copy": 1,
-   "options": "Country"
-  },
-  {
-   "dt": "Sales Invoice",
    "fieldname": "custom_column_break_p1tlx",
    "fieldtype": "Column Break",
    "insert_after": "custom_vesselflight_no",
    "is_system_generated": 1,
    "module": "Soluxim"
-  },
-  {
-   "dt": "Sales Invoice",
-   "fieldname": "custom_vesselflight_no",
-   "fieldtype": "Data",
-   "insert_after": "custom_bl_date",
-   "is_system_generated": 1,
-   "label": "Vessel/Flight No ",
-   "module": "Soluxim",
-   "no_copy": 1
-  },
-  {
-   "dt": "Sales Invoice",
-   "fieldname": "custom_bl_date",
-   "fieldtype": "Date",
-   "insert_after": "custom_bl_no",
-   "is_system_generated": 1,
-   "label": "BL Date ",
-   "module": "Soluxim",
-   "no_copy": 1
-  },
-  {
-   "dt": "Sales Invoice",
-   "fieldname": "custom_bl_no",
-   "fieldtype": "Data",
-   "insert_after": "custom_mode_of_shipment",
-   "is_system_generated": 1,
-   "label": "BL No ",
-   "module": "Soluxim",
-   "no_copy": 1
-  },
-  {
-   "dt": "Sales Invoice",
-   "fieldname": "custom_mode_of_shipment",
-   "fieldtype": "Select",
-   "insert_after": "custom_final_destination",
-   "is_system_generated": 1,
-   "label": "Mode Of Shipment ",
-   "module": "Soluxim",
-   "no_copy": 1,
-   "options": "\nBy Train\nBy Road\nBy Sea\nBy Air"
-  },
-  {
-   "dt": "Sales Invoice",
-   "fieldname": "custom_final_destination",
-   "fieldtype": "Data",
-   "insert_after": "custom_port_of_discharge",
-   "is_system_generated": 1,
-   "label": "Final Destination ",
-   "module": "Soluxim",
-   "no_copy": 1
-  },
-  {
-   "dt": "Sales Invoice",
-   "fieldname": "custom_port_of_discharge",
-   "fieldtype": "Link",
-   "insert_after": "custom_port_of_loading",
-   "is_system_generated": 1,
-   "label": "Port Of Discharge ",
-   "module": "Soluxim",
-   "no_copy": 1,
-   "options": "Port Details"
-  },
-  {
-   "dt": "Sales Invoice",
-   "fieldname": "custom_port_of_loading",
-   "fieldtype": "Link",
-   "insert_after": "custom_exim_shipping_details",
-   "is_system_generated": 1,
-   "label": "Port Of Loading ",
-   "module": "Soluxim",
-   "no_copy": 1,
-   "options": "Port Details"
   },
   {
    "dt": "Sales Invoice",
@@ -796,24 +866,6 @@
    "is_system_generated": 1,
    "label": "Exim",
    "module": "Soluxim"
-  },
-  {
-   "dt": "Sales Invoice",
-   "fieldname": "custom_section_break_ej5eo",
-   "fieldtype": "Section Break",
-   "insert_after": "timesheets",
-   "is_system_generated": 1,
-   "module": "Soluxim"
-  },
-  {
-   "dt": "Sales Invoice",
-   "fieldname": "custom_notify_party",
-   "fieldtype": "Table",
-   "insert_after": "custom_section_break_ej5eo",
-   "is_system_generated": 1,
-   "label": "Notify Party",
-   "module": "Soluxim",
-   "options": "Notify Child"
   }
  ]
 }
