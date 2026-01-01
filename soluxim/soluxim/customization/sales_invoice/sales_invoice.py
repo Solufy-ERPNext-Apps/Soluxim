@@ -13,22 +13,20 @@ from frappe.utils import (
 )
 from erpnext.accounts.party import (
     get_party_account_currency,
-    
+
 )
 
 ###############################################################################
 def create_journal_entry_on_invoice_submit(self, method=None):
     if self.docstatus != 1:
         return
-
     if self.taxes:
+        frappe.msgprint(f"{self.gst_category}")
         tax_amount = float(self.taxes[0].tax_amount)
-        print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",tax_amount)
         base_tax_amount = float(self.taxes[0].base_tax_amount)
-        print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",base_tax_amount)
 
         debit_account = frappe.db.get_value("Company", self.company, "custom_export_reverse_charge_account")
-        print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>Debit Account:", debit_account)
+
         if not debit_account:
             frappe.throw("Please set Export Reverse Charge Account in Company.")
 
@@ -70,15 +68,16 @@ def create_journal_entry_on_invoice_submit(self, method=None):
         je.save()
         je.submit()
         self.db_set("custom_igst_refund_jv",je.name)
-        
+
         # frappe.throw(str(je.accounts[0].__dict__))
 
         frappe.msgprint(f"Journal Entry <b>{je.name}</b> created successfully.")
 
 def create_journal_entry(self,method=None):
-    create_journal_entry_on_invoice_submit(self)
-    duty_drawback_journal_entry(self)
-    roadtep_journal_entry(self)
+    if self.gst_category == "Overseas":
+        create_journal_entry_on_invoice_submit(self)
+        duty_drawback_journal_entry(self)
+        roadtep_journal_entry(self)
 
 def calculate_freight_insurance_fob_value_duty_drawback_roadtep(self,method=None):
     country = frappe.get_value("Dynamic Link",{"link_doctype":"Customer","link_name":self.customer},"parent")
@@ -100,11 +99,9 @@ def calculate_freight_and_insurance(self,method=None):
 
     # if self.gst_category == "Overseas" and country != "India":
     if self.custom_freight_calculated == "By Qty":
-        print(">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>",self.custom_freight_calculated)
         for item in self.items:
             if self.total_freight and self.total_qty:
                 item.freight = item.qty * self.total_freight/self.total_qty
-                # frappe.msgprint(f"Freight for {item.item_code} is {item.freight}")
                 item.base_freight = item.freight * self.conversion_rate
             if self.total_insurance and self.total_qty:
                 item.insurance = item.qty * self.total_insurance/self.total_qty
@@ -157,7 +154,7 @@ def calculate_duty_drawback_and_roadtep(self, method=None):
 
 
 def duty_drawback_journal_entry(self,method=None):
-    if self.total_duty_drawback:
+    if self.total_duty_drawback and self.total_duty_drawback > 0:
         # cost_center,receivable_account,income_account = frappe.db.get_values("Company",self.company,["custom_duty_drawback_cost_center","custom_duty_drawback_receivable_account","custom_duty_drawback_income_account"])
         company = frappe.db.get_all("Company", filters={"name":self.company},fields=["custom_duty_drawback_cost_center","custom_duty_drawback_receivable_account","custom_duty_drawback_income_account"])[0]
 
@@ -167,7 +164,7 @@ def duty_drawback_journal_entry(self,method=None):
             frappe.throw("Select the Duty Drawback Receivable Account in Company")
         if not company["custom_duty_drawback_cost_center"]:
             frappe.throw("Select the Duty Drawback Cost Center in Company")
-    
+
         je = frappe.get_doc({
             "doctype":"Journal Entry",
             "custom_entry_type":"Duty Draw Back Entry",
@@ -198,12 +195,11 @@ def duty_drawback_journal_entry(self,method=None):
         frappe.msgprint(f"Duty Draw Back Journal Entry <b>{je.name}</b> created successfully.")
 
 def roadtep_journal_entry(self,method=None):
-    if self.total_duty_drawback:
+    if self.total_rodtep and self.total_rodtep > 0:
         # cost_center,receivable_account,income_account = frappe.db.get_values("Company",self.company,["custom_duty_drawback_cost_center","custom_duty_drawback_receivable_account","custom_duty_drawback_income_account"])
         company = frappe.db.get_all("Company", filters={"name":self.company},fields=["custom_rodtep_receivable_account","custom_rodtep_income_account","custom_rodtep_cost_center"])[0]
 
         if not company.get("custom_rodtep_receivable_account"):
-            print(":::::::::::::::::::::::::::::::::::::::::::",company)
             frappe.throw("Select the Roadtep Receivable Account in Company")
         if not company.get("custom_rodtep_income_account"):
             frappe.throw("Select the Roadtep Income Account in Company")
@@ -232,7 +228,6 @@ def roadtep_journal_entry(self,method=None):
                 }
             ]
         })
-        print("###############",company.get("custom_rodtep_income_account"),company.get("custom_rodtep_receivable_account"),company.get("custom_rodtep_cost_center"))
         je.insert(ignore_mandatory=True)
         je.save()
         je.submit()
@@ -249,7 +244,7 @@ def calculate_grossweight_tareweight_packages(self,method=None):
         self.custom_total_gross_weight += flt(item.custom_gross_wt)
         self.custom_total_tare_weight += flt(item.custom_tare_weight)
         self.custom_total_packages += flt(item.custom_no_of_packages)
-        
+
 
 def cancel_linked_jvs(doc, method):
     if doc.custom_duty_drawback_jv:
@@ -269,7 +264,7 @@ def cancel_linked_jvs(doc, method):
                 frappe.msgprint(f"RODTEP JV {rodtep_jv.name} cancelled.")
         except Exception as e:
             frappe.throw(f"Error cancelling RODTEP JV: {e}")
-            
+
 
 
 
