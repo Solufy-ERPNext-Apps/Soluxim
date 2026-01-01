@@ -21,7 +21,6 @@ def create_journal_entry_on_invoice_submit(self, method=None):
     if self.docstatus != 1:
         return
     if self.taxes:
-        frappe.msgprint(f"{self.gst_category}")
         tax_amount = float(self.taxes[0].tax_amount)
         base_tax_amount = float(self.taxes[0].base_tax_amount)
 
