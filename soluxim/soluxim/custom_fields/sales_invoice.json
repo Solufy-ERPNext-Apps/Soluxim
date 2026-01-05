@@ -484,6 +484,7 @@
    "label": "IGST Refund Jv",
    "module": "Soluxim",
    "no_copy": 1,
+   "read_only": 1,
    "options": "Journal Entry"
   },
   {
@@ -583,6 +584,7 @@
    "is_system_generated": 1,
    "label": "Drawback Received",
    "module": "Soluxim",
+   "allow_on_submit": 1,
    "no_copy": 1
   },
   {
@@ -593,6 +595,7 @@
    "is_system_generated": 1,
    "label": "IGST Received",
    "module": "Soluxim",
+   "allow_on_submit": 1,
    "no_copy": 1
   },
   {
@@ -624,6 +627,7 @@
    "label": "Duty Drawback JV ",
    "module": "Soluxim",
    "no_copy": 1,
+   "read_only": 1,
    "options": "Journal Entry"
   },
   {
@@ -635,6 +639,7 @@
    "label": "Rodtep JV",
    "module": "Soluxim",
    "no_copy": 1,
+   "read_only": 1,
    "options": "Journal Entry"
   },
   {
