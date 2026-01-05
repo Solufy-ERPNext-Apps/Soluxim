@@ -6,6 +6,7 @@
    "fieldtype": "Link",
    "insert_after": "custom_country_of_origin_of_goods",
    "is_system_generated": 1,
+   "no_copy": 0,
    "label": "Country Of Destination",
    "module": "Soluxim",
    "options": "Country"
@@ -16,6 +17,7 @@
    "fieldtype": "Data",
    "insert_after": "custom_port_of_discharge",
    "is_system_generated": 1,
+   "no_copy": 0,
    "label": "Final Destination",
    "module": "Soluxim"
   },
@@ -25,6 +27,7 @@
    "fieldtype": "Link",
    "insert_after": "custom_exim_shipping_details",
    "is_system_generated": 1,
+   "no_copy": 0,
    "label": "Port Of Loading",
    "module": "Soluxim",
    "options": "Port Details"
@@ -35,6 +38,7 @@
    "fieldtype": "Link",
    "insert_after": "custom_port_of_loading",
    "is_system_generated": 1,
+   "no_copy": 0,
    "label": "Port Of Discharge",
    "module": "Soluxim",
    "options": "Port Details"
@@ -45,6 +49,7 @@
    "fieldtype": "Data",
    "insert_after": "custom_mode_of_shipment",
    "is_system_generated": 1,
+   "no_copy": 0,
    "label": "Vessel/Flight No",
    "module": "Soluxim"
   },
@@ -55,6 +60,7 @@
    "insert_after": "custom_final_destination",
    "is_system_generated": 1,
    "label": "Mode of Shipment",
+   "no_copy": 0,
    "module": "Soluxim",
    "options": "\nBY Train\nBy Air\nBy Road\nBy Sea"
   },
@@ -65,6 +71,7 @@
    "insert_after": "custom_column_break_p1tlx",
    "is_system_generated": 1,
    "label": "Country of origin of goods",
+   "no_copy": 0,
    "module": "Soluxim",
    "options": "Country"
   },
@@ -774,6 +781,7 @@
    "fieldtype": "Small Text",
    "insert_after": "custom_country_of_destination",
    "is_system_generated": 1,
+   "no_copy": 0,
    "label": "Delivery Terms",
    "module": "Soluxim"
   },
@@ -783,6 +791,7 @@
    "fieldtype": "Small Text",
    "insert_after": "custom_lut_detail",
    "is_system_generated": 1,
+   "no_copy": 0,
    "label": "Marks and No",
    "module": "Soluxim"
   },
