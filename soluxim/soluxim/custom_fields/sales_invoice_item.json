@@ -330,7 +330,7 @@
    "insert_after": "custom_gross_wt",
    "label": "Tare Weight",
    "module": "Soluxim",
-   "no_copy": 1
+   "no_copy": 0
   },
   {
    "dt": "Sales Invoice Item",
@@ -339,7 +339,7 @@
    "insert_after": "custom_shipment_details_item",
    "label": "Packaging Material ",
    "module": "Soluxim",
-   "no_copy": 1,
+   "no_copy": 0,
    "options": "Packaging Material"
   },
   {
@@ -349,7 +349,7 @@
    "insert_after": "custom_packaging_material",
    "label": "No Of Packages ",
    "module": "Soluxim",
-   "no_copy": 1
+   "no_copy": 0
   },
   {
    "dt": "Sales Invoice Item",
