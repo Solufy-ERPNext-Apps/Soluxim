@@ -7,18 +7,6 @@
    "insert_after": "image",
    "label": "Remarks",
    "module": "Soluxim"
-  },
-  {
-   "allow_on_submit": 1,
-   "dt": "Material Request Item",
-   "fetch_from": "item_code.gst_hsn_code",
-   "fetch_if_empty": 1,
-   "fieldname": "gst_hsn_code",
-   "fieldtype": "Data",
-   "insert_after": "description",
-   "is_system_generated": 1,
-   "label": "HSN/SAC",
-   "module": "Soluxim"
   }
  ]
 }
