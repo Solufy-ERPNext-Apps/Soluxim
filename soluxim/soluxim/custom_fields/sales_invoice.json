@@ -449,16 +449,6 @@
   },
   {
    "dt": "Sales Invoice",
-   "fieldname": "custom_lut_detail",
-   "fieldtype": "Link",
-   "insert_after": "custom_terms_of_delievery",
-   "is_system_generated": 1,
-   "label": "Lut Detail",
-   "module": "Soluxim",
-   "options": "LUT Details"
-  },
-  {
-   "dt": "Sales Invoice",
    "fieldname": "custom_exim",
    "fieldtype": "Table",
    "insert_after": "custom_section_break_76ui2",
