@@ -132,29 +132,29 @@ function update_currency_labels(frm) {
 }
 frappe.ui.form.on('Sales Invoice Item', {
 	custom_tare_weight: function(frm,cdt,cdn){
-		calculate_gross_weights(frm, cdt, cdn);
+		// calculate_gross_weights(frm, cdt, cdn);
 		calculate_exim_totals(frm);
 	},
 	custom_gross_wt: function(frm,cdt,cdn){
-		calculate_tare_weights(frm, cdt, cdn);
+		// calculate_tare_weights(frm, cdt, cdn);
 		calculate_exim_totals(frm);
 	},
-	custom_tare_weight_per_package: function(frm,cdt,cdn){
-		calculate_tare_weight_per_package(frm,cdt,cdn);
-	},
+	// custom_tare_weight_per_package: function(frm,cdt,cdn){
+	// 	calculate_tare_weight_per_package(frm,cdt,cdn);
+	// },
 	custom_packing_size: function(frm,cdt,cdn){
-		calculate_packing_size_from_packages(frm, cdt, cdn);
+		// calculate_packing_size_from_packages(frm, cdt, cdn);
 		calculate_exim_totals(frm);
 	},
 	custom_no_of_packages: function(frm,cdt,cdn){
-		calculate_packages_from_packing_size(frm, cdt, cdn);
+		// calculate_packages_from_packing_size(frm, cdt, cdn);
 		calculate_exim_totals(frm);
-		calculate_tare_weight_per_package(frm, cdt, cdn);
+		// calculate_tare_weight_per_package(frm, cdt, cdn);
 	},
 	qty: function(frm, cdt, cdn) {
 		calculate_freight_and_insurance(frm);
 		calculate_exim_totals(frm);
-		net_weight(frm,cdt,cdn);
+		// net_weight(frm,cdt,cdn);
 	},
 	custom_rodtep_rate: function(frm, cdt, cdn) {
 		calculate_freight_and_insurance(frm);
@@ -181,61 +181,68 @@ frappe.ui.form.on('Sales Invoice Item', {
 		calculate_freight_and_insurance(frm);
 	}
 });
-function calculate_tare_weights(frm, cdt, cdn){
-	let row = locals[cdt][cdn];
-	if (row.qty && row.custom_gross_wt){
-		frappe.model.set_value(cdt, cdn, "custom_tare_weight",  row.custom_gross_wt - row.qty);
-		// frappe.model.set_value(cdt, cdn, "custom_tare_weight", row.custom_no_of_packages * row.custom_tare_weight_per_package);
-	}
-	else {
-		frappe.model.set_value(cdt, cdn, "custom_gross_wt", row.qty);
-	}
-}
-function calculate_gross_weights(frm, cdt, cdn){
-	let row = locals[cdt][cdn];
-	if (row.qty && row.custom_tare_weight){
-		frappe.model.set_value(cdt, cdn, "custom_gross_wt",  row.custom_net_weight + row.custom_tare_weight);
-		frm.set_value("custom_total_gross_weight", row.custom_gross_wt);
-	}
-	else {
-		frappe.model.set_value(cdt, cdn, "custom_tare_weight", 0);
-	}
-}
+// function calculate_tare_weights(frm, cdt, cdn){
+// 	let row = locals[cdt][cdn];
+// 	if (row.qty && row.custom_gross_wt){
+// 		frappe.model.set_value(cdt, cdn, "custom_tare_weight",  row.custom_gross_wt - row.qty);
+// 		// frappe.model.set_value(cdt, cdn, "custom_tare_weight", row.custom_no_of_packages * row.custom_tare_weight_per_package);
+// 	}
+// 	else {
+// 		frappe.model.set_value(cdt, cdn, "custom_gross_wt", row.qty);
+// 	}
+// }
+// function calculate_gross_weights(frm, cdt, cdn){
+// 	let row = locals[cdt][cdn];
+// 	if (row.qty && row.custom_tare_weight){
+// 		frappe.model.set_value(cdt, cdn, "custom_gross_wt",  row.custom_net_weight + row.custom_tare_weight);
+// 		frm.set_value("custom_total_gross_weight", row.custom_gross_wt);
+// 	}
+// 	else {
+// 		frappe.model.set_value(cdt, cdn, "custom_tare_weight", 0);
+// 	}
+// }
 
-function calculate_packages_from_packing_size(frm, cdt, cdn) {
-	let row = locals[cdt][cdn];
-	if (row.custom_no_of_packages && row.qty) {
-		let no_of_packing = row.qty / row.custom_no_of_packages;
-		frappe.model.set_value(cdt, cdn, "custom_packing_size", no_of_packing);
-	} else{
-		frappe.model.set_value(cdt, cdn, "custom_packing_size", 0);
-	}
-}
-function calculate_packing_size_from_packages(frm, cdt, cdn) {
-	let row = locals[cdt][cdn];
-	if (row.custom_packing_size && row.qty) {
-		let no_of_packages = row.qty / row.custom_packing_size;
-		frappe.model.set_value(cdt, cdn, "custom_no_of_packages", no_of_packages);
-	} else {
-		frappe.model.set_value(cdt, cdn, "custom_no_of_packages", 0);
-	}
-}
-function calculate_tare_weight_per_package(frm, cdt, cdn) {
-    let row = locals[cdt][cdn];
-    console.log("Called the function tare weight per package");
-    if (row.custom_tare_weight_per_package && row.custom_no_of_packages) {
-        let tare_weight = row.custom_no_of_packages * row.custom_tare_weight_per_package;
-        frappe.model.set_value(cdt, cdn, "custom_tare_weight", tare_weight);
-    } else {
-        frappe.model.set_value(cdt, cdn, "custom_tare_weight", 0);
-    }
-}
-function net_weight(frm,cdt,cdn){
-	let row = locals[cdt][cdn];
-	if(row.qty){
-		frappe.model.set_value(cdt,cdn,"custom_net_weight",row.qty);
-	}
-}
+// function calculate_packages_from_packing_size(frm, cdt, cdn) {
+// 	let row = locals[cdt][cdn];
+// 	if (row.custom_no_of_packages && row.qty) {
+// 		let no_of_packing = row.qty / row.custom_no_of_packages;
+// 		frappe.model.set_value(cdt, cdn, "custom_packing_size", no_of_packing);
+// 	} else{
+// 		frappe.model.set_value(cdt, cdn, "custom_packing_size", 0);
+// 	}
+// }
+
+// function calculate_packing_size_from_packages(frm, cdt, cdn) {
+// 	let row = locals[cdt][cdn];
+// 	if (row.custom_packing_size && row.qty) {
+// 		let no_of_packages = row.qty / row.custom_packing_size;
+// 		frappe.model.set_value(cdt, cdn, "custom_no_of_packages", no_of_packages);
+// 	} else {
+// 		frappe.model.set_value(cdt, cdn, "custom_no_of_packages", 0);
+// 	}
+// }
+
+// Dhruvin
+
+// function calculate_tare_weight_per_package(frm, cdt, cdn) {
+//     let row = locals[cdt][cdn];
+//     console.log("Called the function tare weight per package");
+//     if (row.custom_tare_weight_per_package && row.custom_no_of_packages) {
+//         let tare_weight = row.custom_no_of_packages * row.custom_tare_weight_per_package;
+//         frappe.model.set_value(cdt, cdn, "custom_tare_weight", tare_weight);
+//     } else {
+//         frappe.model.set_value(cdt, cdn, "custom_tare_weight", 0);
+//     }
+// }
+
+// Dhruvin
+
+// function net_weight(frm,cdt,cdn){
+// 	let row = locals[cdt][cdn];
+// 	if(row.qty){
+// 		frappe.model.set_value(cdt,cdn,"custom_net_weight",row.qty);
+// 	}
+// }
 function calculate_exim_totals(frm) {
 	// console.log("test ....   call calculate_exim_totals")
 	let total_tare = 0;
