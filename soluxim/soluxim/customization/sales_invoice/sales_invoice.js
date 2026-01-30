@@ -341,3 +341,22 @@ function calculate_freight_and_insurance(frm) {
 		frm.refresh_field("custom_duty_drawback_amount_company_currency");
 	});
 }
+
+// frappe.ui.form.on('Sales Invoice', {
+//     customer: function(frm) {
+//         if (!frm.doc.customer) return;
+//         frappe.db.get_value("Customer", frm.doc.customer, "gst_category", (cust) => {
+//             frappe.db.get_value("Company", frm.doc.company, ["default_income_account", "custom_default_export_income_account"], (comp) => {
+//                 let income_account_to_use = comp.default_income_account;
+//                 if (cust.gst_category === "Overseas") {
+//                     income_account_to_use = comp.custom_default_export_income_account;
+//                 }
+//                 frm.doc.items.forEach(item => {
+//                     item.income_account = income_account_to_use;
+//                 });
+
+//                 frm.refresh_field("items");
+//             });
+//         });
+//     }
+// });
