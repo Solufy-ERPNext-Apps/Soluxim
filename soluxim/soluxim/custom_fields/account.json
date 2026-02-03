@@ -1,0 +1,12 @@
+{
+ "Account": [
+  {
+   "dt": "Account",
+   "fieldname": "custom_is_shipping_income_account",
+   "fieldtype": "Check",
+   "insert_after": "is_group",
+   "label": "Is Shipping Income Account",
+   "module": "Soluxim"
+  }
+ ]
+}

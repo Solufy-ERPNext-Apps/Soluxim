@@ -16,7 +16,6 @@ from erpnext.accounts.party import (
 
 )
 
-###############################################################################
 def create_journal_entry_on_invoice_submit(self, method=None):
     if self.docstatus != 1:
         return
@@ -83,50 +82,15 @@ def calculate_freight_insurance_fob_value_duty_drawback_roadtep(self,method=None
     if country:
         country = frappe.get_value("Address",country,"country")
     if self.gst_category == "Overseas" and country != "India":
-        self.is_export_with_gst = 1
-        calculate_freight_and_insurance(self)
+        calculate_fob_value(self)
         calculate_duty_drawback_and_roadtep(self)
 
 
-def calculate_freight_and_insurance(self,method=None):
-    self.base_total_insurance = 0
-    self.base_total_freight = 0
-
-    # country = frappe.get_value("Dynamic Link",{"link_doctype":"Customer","link_name":self.customer},"parent")
-    # if country:
-    # 	country = frappe.get_value("Address",country,"country")
-
-    # if self.gst_category == "Overseas" and country != "India":
-    if self.custom_freight_calculated == "By Qty":
-        for item in self.items:
-            if self.total_freight and self.total_qty:
-                item.freight = item.qty * self.total_freight/self.total_qty
-                item.base_freight = item.freight * self.conversion_rate
-            if self.total_insurance and self.total_qty:
-                item.insurance = item.qty * self.total_insurance/self.total_qty
-                item.base_insurance = item.insurance * self.conversion_rate
-        self.base_total_freight = flt(self.total_freight) * flt(self.conversion_rate)
-        self.base_total_insurance = flt(self.total_insurance) * flt(self.conversion_rate)
-
-    elif self.custom_freight_calculated == "By Amount":
-        for item in self.items:
-            if self.total_insurance:
-                item.insurance = item.amount * self.total_insurance/self.total
-                item.base_insurance = item.insurance * self.conversion_rate
-            if self.total_freight and self.total_qty:
-                item.freight = item.amount * self.total_freight/self.total
-                item.base_freight = item.freight * self.conversion_rate
-        self.base_total_freight = flt(self.total_freight) * flt(self.conversion_rate)
-        self.base_total_insurance = flt(self.total_insurance) * flt(self.conversion_rate)
-
+def calculate_fob_value(self,method=None):
     total_fob_value = 0
     for item in self.items:
-        if self.incoterm not in ["CFR","CIF","CPT","CIP"]:
-            item.fob_value = flt(item.amount)
-            item.base_fob_value = flt(item.base_amount)
-        else:
-            item.base_fob_value = flt(item.base_amount) - flt(item.base_freight) - flt(item.base_insurance)
-            item.fob_value = flt(item.amount) - flt(item.freight) - flt(item.insurance)
+        item.fob_value = flt(item.amount)
+        item.base_fob_value = flt(item.base_amount)
 
         total_fob_value += item.fob_value
     self.total_fob_value = total_fob_value
