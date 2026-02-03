@@ -1,0 +1,14 @@
+{
+ "Sales Taxes and Charges": [
+  {
+   "dt": "Sales Taxes and Charges",
+   "fetch_from": "account_head.custom_is_shipping_income_account",
+   "fieldname": "custom_is_shipping_income_account",
+   "fieldtype": "Check",
+   "insert_after": "included_in_print_rate",
+   "label": "Is Shipping Income Account",
+   "module": "Soluxim",
+   "read_only": 1
+  }
+ ]
+}
