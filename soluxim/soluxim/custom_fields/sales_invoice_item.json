@@ -28,7 +28,7 @@
    "module": "Soluxim",
    "no_copy": 1,
    "options": "currency",
-   "read_only": 1
+   "precision": 4
   },
   {
    "dt": "Sales Invoice Item",
@@ -39,7 +39,7 @@
    "module": "Soluxim",
    "no_copy": 1,
    "options": "currency",
-   "read_only": 1
+   "precision": 4
   },
   {
    "dt": "Sales Invoice Item",
