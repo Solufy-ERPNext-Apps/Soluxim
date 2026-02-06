@@ -4,9 +4,7 @@ frappe.ui.form.on("Sales Invoice", {
 	},
 	before_save: function (frm) {
 		calculate_exim_totals(frm);
-		calculate_fob_rodtep_and_drawback_amount(frm);
-		// rate_and_amount_with_freight(frm);
-	
+		calculate_fob_rodtep_and_drawback_amount(frm);	
 	},
 	refresh: function (frm) {
 		update_currency_labels(frm);
@@ -189,21 +187,49 @@ function calculate_fob_rodtep_and_drawback_amount(frm) {
 	});
 }
 
-frappe.ui.form.on('Sales Invoice', {
-    customer: function(frm) {
-        if (!frm.doc.customer) return;
-        frappe.db.get_value("Customer", frm.doc.customer, "gst_category", (cust) => {
-            frappe.db.get_value("Company", frm.doc.company, ["default_income_account", "custom_default_export_income_account"], (comp) => {
-                let income_account_to_use = comp.default_income_account;
-                if (cust.gst_category === "Overseas") {
-                    income_account_to_use = comp.custom_default_export_income_account;
-                }
-                frm.doc.items.forEach(item => {
-                    item.income_account = income_account_to_use;
-                });
+frappe.ui.form.on("Sales Invoice", {
+    customer(frm) {
+        if (!frm.doc.customer || !frm.doc.company) return;
 
-                frm.refresh_field("items");
-            });
-        });
+        frappe.db.get_value("Customer",frm.doc.customer,"gst_category",
+            (cust) => {
+                frappe.db.get_value("Company",frm.doc.company,["default_income_account","custom_default_export_income_account"],
+                    (comp) => {
+                        let income_account_to_use = comp.default_income_account;
+                        if (cust.gst_category === "Overseas") {
+                            income_account_to_use =comp.custom_default_export_income_account;}
+                        (frm.doc.items || []).forEach(item => {
+                            item.income_account = income_account_to_use;
+                        });
+                        frm.refresh_field("items");
+                    }
+                );
+            }
+        );
+    },
+    validate(frm) {
+        calculate_rate_and_amount(frm);
     }
 });
+
+function calculate_rate_and_amount(frm) {
+    let total_shipping_tax = 0;
+    let total_qty = flt(frm.doc.total_qty);
+
+    if (!total_qty) 
+		return;
+    (frm.doc.taxes).forEach(tax => {
+        if (tax.custom_is_shipping_income_account == 1) 
+	{total_shipping_tax += flt(tax.tax_amount);}
+    });
+    let shipping_per_qty = parseFloat((total_shipping_tax / total_qty).toFixed(4));
+    (frm.doc.items).forEach(item => {
+        let rate = flt(item.rate);
+        let qty = flt(item.qty);
+        let rate_with_freight = parseFloat((rate + shipping_per_qty).toFixed(4));
+        let amount_with_freight = parseFloat((rate_with_freight * qty).toFixed(4));
+
+        frappe.model.set_value(item.doctype,item.name,"custom_rate_with_freight",rate_with_freight);
+        frappe.model.set_value(item.doctype,item.name,"custom_amount_with_freight",amount_with_freight);
+    });
+}
