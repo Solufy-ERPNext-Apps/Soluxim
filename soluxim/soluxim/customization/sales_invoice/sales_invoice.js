@@ -18,7 +18,6 @@ frappe.ui.form.on("Sales Invoice", {
 
 });
 
-
 function update_currency_labels(frm) {
 	if (!frm.doc.currency || !frm.doc.company) return;
 
@@ -186,6 +185,28 @@ function calculate_fob_rodtep_and_drawback_amount(frm) {
 		frm.refresh_field("custom_duty_drawback_amount_company_currency");
 	});
 }
+frappe.ui.form.on("Sales Invoice Item", {
+    item_code(frm, cdt, cdn) {
+        let row = locals[cdt][cdn];
+        if (!frm.doc.customer || !frm.doc.company) return;
+        frappe.db.get_value("Customer", frm.doc.customer, "gst_category")
+            .then(cust => {
+                return frappe.db.get_value("Company", frm.doc.company,
+                    ["default_income_account", "custom_default_export_income_account"])
+                    .then(comp => {
+
+                        let income_account_to_use = comp.message.default_income_account;
+
+                        if (cust.message.gst_category === "Overseas") {
+                            income_account_to_use = comp.message.custom_default_export_income_account;
+                        }
+                        row.income_account = income_account_to_use;
+
+                        frm.refresh_field("items");
+                    });
+            });
+    }
+});
 
 frappe.ui.form.on("Sales Invoice", {
     customer(frm) {
