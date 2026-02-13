@@ -243,49 +243,33 @@ def set_income_account_based_on_gst_category(self, method=None):
         item.income_account = income_account_to_use
 
 
+
 # def calculate_rate_and_amount(doc, method=None):
 #     frappe.throw("Calculate Rate and Amount with Freight")
+
 #     total_shipping_tax = 0
 #     total_qty = flt(doc.total_qty)
-
-#     print("Total Qty:", total_qty)
-#     frappe.logger().info(f"Total Qty: {total_qty}")
 
 #     if not total_qty:
 #         return
 
-#     for tax in doc.get("taxes") or []:
+#     # Calculate shipping tax
+#     for tax in doc.get("taxes", []):
 #         if tax.custom_is_shipping_income_account == 1:
 #             total_shipping_tax += flt(tax.tax_amount)
 
-#     print("Total Shipping Tax:", total_shipping_tax)
-#     frappe.logger().info(f"Total Shipping Tax: {total_shipping_tax}")
+#     if not total_shipping_tax:
+#         return
 
 #     shipping_per_qty = round(total_shipping_tax / total_qty, 4)
 
-#     print("Shipping Per Qty:", shipping_per_qty)
-#     frappe.logger().info(f"Shipping Per Qty: {shipping_per_qty}")
+#     for item in doc.get("items", []):
 
-#     for item in doc.get("items") or []:
 #         rate = flt(item.rate)
 #         qty = flt(item.qty)
 
 #         rate_with_freight = round(rate + shipping_per_qty, 4)
 #         amount_with_freight = round(rate_with_freight * qty, 4)
-
-#         print("Item:", item.item_code)
-#         print("Rate:", rate)
-#         print("Qty:", qty)
-#         print("Rate With Freight:", rate_with_freight)
-#         print("Amount With Freight:", amount_with_freight)
-
-#         frappe.logger().info({
-#             "item": item.item_code,
-#             "rate": rate,
-#             "qty": qty,
-#             "rate_with_freight": rate_with_freight,
-#             "amount_with_freight": amount_with_freight
-#         })
 
 #         item.custom_rate_with_freight = rate_with_freight
 #         item.custom_amount_with_freight = amount_with_freight

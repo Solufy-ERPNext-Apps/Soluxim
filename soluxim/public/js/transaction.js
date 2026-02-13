@@ -1,7 +1,6 @@
 erpnext.public.js.controllers.transaction = CustomTransaction;
 class CustomTransaction extends erpnext.public.js.controllers.transaction {
 	payment_terms_template() {
-        console.log(":::::::::")
 		var me = this;
 		const doc = this.frm.doc;
 		if(doc.payment_terms_template && doc.doctype !== 'Delivery Note' && !doc.is_return) {

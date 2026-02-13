@@ -189,25 +189,26 @@ frappe.ui.form.on("Sales Invoice Item", {
     item_code(frm, cdt, cdn) {
         let row = locals[cdt][cdn];
         if (!frm.doc.customer || !frm.doc.company) return;
-        frappe.db.get_value("Customer", frm.doc.customer, "gst_category")
-            .then(cust => {
-                return frappe.db.get_value("Company", frm.doc.company,
-                    ["default_income_account", "custom_default_export_income_account"])
-                    .then(comp => {
+        setTimeout(() => {
+            frappe.db.get_value("Customer", frm.doc.customer, "gst_category")
+                .then(cust => {
+                    return frappe.db.get_value("Company", frm.doc.company,
+                        ["default_income_account", "custom_default_export_income_account"])
+                        .then(comp => {
 
-                        let income_account_to_use = comp.message.default_income_account;
+                            let income_account_to_use = comp.message.default_income_account;
 
-                        if (cust.message.gst_category === "Overseas") {
-                            income_account_to_use = comp.message.custom_default_export_income_account;
-                        }
-                        row.income_account = income_account_to_use;
-
-                        frm.refresh_field("items");
-                    });
-            });
+                            if (cust.message.gst_category === "Overseas") {
+                                income_account_to_use = comp.message.custom_default_export_income_account;
+                            }
+                            frappe.model.set_value(cdt, cdn, "income_account", income_account_to_use);
+                            
+                            frm.refresh_field("items");
+                        });
+                });
+        }, 500);
     }
-});
-
+})
 frappe.ui.form.on("Sales Invoice", {
     customer(frm) {
         if (!frm.doc.customer || !frm.doc.company) return;

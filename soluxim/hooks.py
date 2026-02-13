@@ -28,6 +28,14 @@ after_migrate = "soluxim.migrate.after_migrate"
 # include js, css files in header of desk.html
 # app_include_css = "/assets/soluxim/css/soluxim.css"
 app_include_js = "public/js/transaction.js"
+fixtures = [
+    {
+        "dt": "Notify Child",
+        "filters": [
+            ["module", "=", "Soluxim"]
+        ]
+    }
+]
 
 # include js, css files in header of web template
 # web_include_css = "/assets/soluxim/css/soluxim.css"
@@ -141,18 +149,16 @@ doctype_js = {"Sales Invoice" : "soluxim/customization/sales_invoice/sales_invoi
 
 doc_events = {
     "Sales Invoice": {
-        "on_submit": "soluxim.soluxim.customization.sales_invoice.sales_invoice.create_journal_entry",
         "validate": [
             "soluxim.soluxim.customization.sales_invoice.sales_invoice.calculate_grossweight_tareweight_packages",
             "soluxim.soluxim.customization.sales_invoice.sales_invoice.calculate_freight_insurance_fob_value_duty_drawback_roadtep",
-            "soluxim.soluxim.customization.sales_invoice.sales_invoice.set_income_account_based_on_gst_category"
-            # "soluxim.soluxim.customization.sales_invoice.sales_invoice.calculate_rate_and_amount" 
+            "soluxim.soluxim.customization.sales_invoice.sales_invoice.set_income_account_based_on_gst_category",
+            "soluxim.soluxim.customization.sales_invoice.sales_invoice.calculate_rate_and_amount"
         ],
-        "on_cancel": "soluxim.soluxim.customization.sales_invoice.sales_invoice.cancel_linked_jvs",
-        # "on_update": "soluxim.soluxim.customization.sales_invoice.sales_invoice.set_income_account_based_on_gst_category"
+        "on_submit": "soluxim.soluxim.customization.sales_invoice.sales_invoice.create_journal_entry",
+        "on_cancel": "soluxim.soluxim.customization.sales_invoice.sales_invoice.cancel_linked_jvs"
     }
 }
-
 # Scheduled Tasks
 # ---------------
 
