@@ -241,7 +241,7 @@ function calculate_rate_and_amount(frm) {
 	if (!total_qty) 
 		return;
 	(frm.doc.taxes).forEach(tax => {
-		if (tax.custom_is_shipping_income_account == 1) 
+		if (tax.custom_is_freight_income_account == 1) 
 	{total_shipping_tax += flt(tax.tax_amount);}
 	});
 	let shipping_per_qty = parseFloat((total_shipping_tax / total_qty).toFixed(4));

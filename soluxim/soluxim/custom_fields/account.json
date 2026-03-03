@@ -2,10 +2,18 @@
  "Account": [
   {
    "dt": "Account",
-   "fieldname": "custom_is_shipping_income_account",
+   "fieldname": "custom_is_freight_income_account",
    "fieldtype": "Check",
-   "insert_after": "is_group",
-   "label": "Is Shipping Income Account",
+   "insert_after": "account_number",
+   "label": "Is Freight Income Account",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Account",
+   "fieldname": "custom_is_other_income",
+   "fieldtype": "Check",
+   "insert_after": "custom_is_freight_income_account",
+   "label": "Is Other Income",
    "module": "Soluxim"
   }
  ]

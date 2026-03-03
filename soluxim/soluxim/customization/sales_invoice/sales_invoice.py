@@ -249,7 +249,7 @@ def calculate_rate_and_amount(doc, method=None):
 	if not total_qty:
 		return
 	for tax in doc.get("taxes", []):
-		if tax.custom_is_shipping_income_account == 1:
+		if tax.custom_is_freight_income_account == 1:
 			total_shipping_tax += flt(tax.tax_amount)
 	if not total_shipping_tax:
 		return
