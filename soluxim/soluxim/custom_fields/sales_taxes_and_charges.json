@@ -2,11 +2,21 @@
  "Sales Taxes and Charges": [
   {
    "dt": "Sales Taxes and Charges",
-   "fetch_from": "account_head.custom_is_shipping_income_account",
-   "fieldname": "custom_is_shipping_income_account",
+   "fetch_from": "account_head.custom_is_other_income",
+   "fieldname": "custom_is_other_income",
    "fieldtype": "Check",
-   "insert_after": "included_in_print_rate",
-   "label": "Is Shipping Income Account",
+   "insert_after": "custom_is_freight_income_account",
+   "label": "Is Other Income",
+   "module": "Soluxim",
+   "read_only": 1
+  },
+  {
+   "dt": "Sales Taxes and Charges",
+   "fetch_from": "account_head.custom_is_freight_income_account",
+   "fieldname": "custom_is_freight_income_account",
+   "fieldtype": "Check",
+   "insert_after": "description",
+   "label": "Is Freight Income Account",
    "module": "Soluxim",
    "read_only": 1
   }

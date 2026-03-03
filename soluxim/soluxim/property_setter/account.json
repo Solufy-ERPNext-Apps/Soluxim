@@ -1,0 +1,12 @@
+{
+ "Account": [
+  {
+   "doctype": "Account",
+   "doctype_or_field": "DocType",
+   "module": "Soluxim",
+   "property": "field_order",
+   "property_type": "Data",
+   "value": "[\"properties\", \"column_break0\", \"disabled\", \"account_name\", \"account_number\", \"custom_is_freight_income_account\", \"custom_is_other_income\", \"is_group\", \"company\", \"root_type\", \"report_type\", \"account_currency\", \"column_break1\", \"parent_account\", \"account_type\", \"tax_rate\", \"freeze_account\", \"balance_must_be\", \"lft\", \"rgt\", \"old_parent\", \"include_in_gross\"]"
+  }
+ ]
+}

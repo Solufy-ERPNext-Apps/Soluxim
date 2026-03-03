@@ -1,0 +1,12 @@
+{
+ "Sales Taxes and Charges": [
+  {
+   "doctype": "Sales Taxes and Charges",
+   "doctype_or_field": "DocType",
+   "module": "Soluxim",
+   "property": "field_order",
+   "property_type": "Data",
+   "value": "[\"charge_type\", \"row_id\", \"account_head\", \"col_break_1\", \"description\", \"custom_is_freight_income_account\", \"custom_is_other_income\", \"included_in_print_rate\", \"custom_is_shipping_income_account\", \"included_in_paid_amount\", \"accounting_dimensions_section\", \"cost_center\", \"dimension_col_break\", \"project\", \"section_break_8\", \"rate\", \"gst_tax_type\", \"section_break_9\", \"account_currency\", \"tax_amount\", \"total\", \"tax_amount_after_discount_amount\", \"column_break_13\", \"base_tax_amount\", \"base_total\", \"base_tax_amount_after_discount_amount\", \"item_wise_tax_detail\", \"dont_recompute_tax\"]"
+  }
+ ]
+}
