@@ -8,8 +8,6 @@ def after_migrate():
 	create_custom_fields()
 	# create_property_setter()
 	
-
-
 def create_custom_fields():
 	CUSTOM_FIELDS = {}
 	print("Creating/Updating Custom Fields....")
