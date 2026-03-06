@@ -1,0 +1,68 @@
+{
+ "Customer": [
+  {
+   "dt": "Customer",
+   "fieldname": "custom_dons_no",
+   "fieldtype": "Data",
+   "insert_after": "custom_vat_no",
+   "label": "DONS NO.",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Customer",
+   "fieldname": "custom_cr_no",
+   "fieldtype": "Data",
+   "insert_after": "custom_tin_no",
+   "label": "CR no.",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Customer",
+   "fieldname": "custom_tin_no",
+   "fieldtype": "Data",
+   "insert_after": "custom_eori_no",
+   "label": "TIN No.",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Customer",
+   "fieldname": "custom_ectn_no",
+   "fieldtype": "Data",
+   "insert_after": "custom_usci_no",
+   "label": "ECTN NO.",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Customer",
+   "fieldname": "custom_company_no",
+   "fieldtype": "Data",
+   "insert_after": "custom_ectn_no",
+   "label": "Company No.",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Customer",
+   "fieldname": "custom_eori_no",
+   "fieldtype": "Data",
+   "insert_after": "custom_dons_no",
+   "label": "EORI NO.",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Customer",
+   "fieldname": "custom_usci_no",
+   "fieldtype": "Data",
+   "insert_after": "tax_withholding_category",
+   "label": "USCI NO.",
+   "module": "Soluxim"
+  },
+  {
+   "dt": "Customer",
+   "fieldname": "custom_vat_no",
+   "fieldtype": "Data",
+   "insert_after": "tax_id",
+   "label": "VAT NO.",
+   "module": "Soluxim"
+  }
+ ]
+}
