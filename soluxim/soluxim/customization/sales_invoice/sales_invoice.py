@@ -230,10 +230,19 @@ def cancel_linked_jvs(doc, method):
 
 
 def set_income_account_based_on_gst_category(self, method=None):
+	if self.is_opening == "Yes":
+		return
+
 	if not self.customer or not self.items:
 		return
 	
-	company = frappe.db.get_value("Company", self.company, ["custom_default_export_income_account", "default_income_account"], as_dict=1)
+	company = frappe.db.get_value(
+		"Company",
+		self.company,
+		["custom_default_export_income_account", "default_income_account"],
+		as_dict=1
+	)
+
 	if frappe.db.get_value("Customer", self.customer, "gst_category") == "Overseas":
 		income_account_to_use = company.get("custom_default_export_income_account")
 	else:
@@ -241,7 +250,6 @@ def set_income_account_based_on_gst_category(self, method=None):
 
 	for item in self.items:
 		item.income_account = income_account_to_use
-
 def calculate_rate_and_amount(doc, method=None):
 	total_shipping_tax = 0
 	total_qty = flt(doc.total_qty)
