@@ -127,7 +127,7 @@
    "dt": "Sales Invoice",
    "fieldname": "total_duty_drawback",
    "fieldtype": "Currency",
-   "insert_after": "total_insurance",
+   "insert_after": "total_fob_value",
    "is_system_generated": 1,
    "label": "Total Duty Drawback(Company Currency)",
    "module": "Soluxim",
@@ -172,7 +172,7 @@
    "dt": "Sales Invoice",
    "fieldname": "custom_igst_received",
    "fieldtype": "Check",
-   "insert_after": "base_total_insurance",
+   "insert_after": "base_total_fob_value",
    "is_system_generated": 1,
    "label": "IGST Received",
    "module": "Soluxim",
@@ -182,7 +182,7 @@
    "dt": "Sales Invoice",
    "fieldname": "custom_column_break_eznp2",
    "fieldtype": "Column Break",
-   "insert_after": "custom_freight_calculated",
+   "insert_after": "total_rodtep",
    "is_system_generated": 1,
    "module": "Soluxim"
   },
@@ -269,7 +269,7 @@
    "label": "Container Size ",
    "module": "Soluxim",
    "no_copy": 1,
-   "options": "\n40\u201d\u201d\n20\u2019\u2019"
+   "options": "\n40””\n20’’"
   },
   {
    "dt": "Sales Invoice",
@@ -354,7 +354,7 @@
    "dt": "Sales Invoice",
    "fieldname": "custom_lut_detail",
    "fieldtype": "Link",
-   "insert_after": "custom_terms_of_delievery",
+   "insert_after": "custom_delivery_terms",
    "is_system_generated": 1,
    "label": "Lut Detail",
    "module": "Soluxim",

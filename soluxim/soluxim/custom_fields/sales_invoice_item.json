@@ -127,14 +127,6 @@
   },
   {
    "dt": "Sales Invoice Item",
-   "fieldname": "custom_column_break_88czh",
-   "fieldtype": "Column Break",
-   "insert_after": "base_freight",
-   "is_system_generated": 1,
-   "module": "Soluxim"
-  },
-  {
-   "dt": "Sales Invoice Item",
    "fieldname": "base_fob_value",
    "fieldtype": "Currency",
    "insert_after": "fob_value",
